@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accent Coach — Daily Workout</title>
+<style>
+:root{
+  --paper:#F3F6F4; --card:#FFFFFF; --ink:#152528; --mut:#5B6E71;
+  --line:#DEE6E2; --pri:#0E5A57; --pri-deep:#0A4340; --pri-soft:#E2EFEB;
+  --mark:#FFE24D; --mark-soft:#FFF4BC; --rec:#D6453A; --ok:#2E7D4F; --bad:#C0392B;
+  --r:16px; --sh:0 1px 2px rgba(21,37,40,.06),0 8px 24px rgba(21,37,40,.05);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:6px}
+::selection{background:var(--mark)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+#top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:rgba(243,246,244,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#top .brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+#top .brand em{font-style:normal;background:linear-gradient(0deg,var(--mark) 0 42%,transparent 42%)}
+#top .spacer{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--mut)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:21px;height:21px}
+#back{display:none}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+#nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#nav .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 4px;color:var(--mut);font-size:11px;font-weight:600;border-radius:12px}
+#nav .tab svg{width:22px;height:22px}
+#nav .tab.on{color:var(--pri-deep)}
+#nav .tab.on svg{color:var(--pri)}
+@media(min-width:940px){
+  body{padding-left:220px}
+  #nav{top:0;bottom:0;left:0;width:220px;height:auto;flex-direction:column;justify-content:flex-start;
+    padding:22px 14px;gap:6px;border-top:0;border-right:1px solid var(--line)}
+  #nav .tab{flex-direction:row;justify-content:flex-start;gap:12px;width:100%;padding:11px 14px;border-radius:12px;font-size:15px;flex:none}
+  #nav .tab.on{background:var(--pri-soft)}
+  main{padding-bottom:60px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin:0 0 14px}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px;font-weight:800}
+h2{font-size:15px;margin:24px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+h3{font-size:18px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+.note{font-size:12.5px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--pri-soft);color:var(--pri-deep);
+  border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
+.chip.mono{font-family:var(--mono);font-weight:500}
+.glyph{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-width:46px;height:46px;padding:0 8px;font:600 26px/1 var(--serif);color:var(--ink);flex:none}
+.glyph::before{content:"";position:absolute;inset:auto 2px 8px 2px;height:16px;background:var(--mark);
+  transform:rotate(-2deg);border-radius:4px;z-index:0}
+.glyph span{position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;
+  font-weight:700;border-radius:13px;padding:12px 18px;font-size:15px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--pri-soft);color:var(--pri-deep)}
+.btn.rec{background:var(--rec)}
+.btn.sm{padding:8px 13px;font-size:13.5px;border-radius:11px}
+.btn.big{width:100%;padding:16px;font-size:17px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn svg{width:16px;height:16px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.seg{display:flex;background:var(--pri-soft);border-radius:12px;padding:3px;gap:3px;margin:10px 0}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--pri-deep)}
+.seg button.on{background:var(--pri);color:#fff}
+.spk{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.spk:hover{background:var(--pri-soft)}
+.speaking{background:var(--mark-soft)!important;box-shadow:inset 0 0 0 1.5px var(--mark)}
+body:not(.nohl) .hlz b{font-weight:700;background:linear-gradient(0deg,var(--mark) 0 42%,transparent 42%);border-radius:2px}
+.pairbox{display:flex;gap:10px;margin:10px 0}
+.pairbox .pb{flex:1;background:var(--pri-soft);border:1.5px solid transparent;border-radius:14px;padding:14px 8px;text-align:center}
+.pairbox .pb .w{font-weight:800;font-size:17px}
+.pairbox .pb.good{border-color:var(--ok);background:#E6F4EC}
+.pairbox .pb.badx{border-color:var(--bad);background:#FBEAE8}
+.opt{display:inline-flex;margin:0 8px 8px 0;padding:9px 14px;border-radius:11px;background:var(--pri-soft);
+  color:var(--pri-deep);font-weight:600;border:1.5px solid transparent}
+.opt.good{border-color:var(--ok);background:#E6F4EC}
+.opt.badx{border-color:var(--bad);background:#FBEAE8}
+.fb{font-weight:700;margin:8px 0;min-height:22px}
+.fb.g{color:var(--ok)}.fb.b{color:var(--bad)}
+.bigword{font-size:26px;font-weight:800;text-align:center;margin:10px 0;letter-spacing:-.01em}
+.blockbar{display:flex;gap:5px;margin:0 0 14px}
+.blockbar .bseg{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.blockbar .bseg.done{background:var(--pri)}
+.blockbar .bseg.cur{background:var(--mark)}
+.timer{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--pri-deep);
+  background:var(--pri-soft);border-radius:999px;padding:4px 12px;display:inline-block}
+.timer.hot{background:#FBEAE8;color:var(--bad)}
+.grp{display:inline;padding:2px 0}
+.grp+.grp::before{content:"";display:inline-block;width:2px;height:14px;background:var(--line);
+  margin:0 10px 0 8px;vertical-align:-2px;border-radius:2px}
+.st{font-weight:800;box-shadow:inset 0 -3px 0 var(--pri)}
+.lk{color:var(--pri);font-weight:700;margin:0 1px}
+.passage{font-size:17px;line-height:2.05}
+.meter{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.meter:last-child{border:0}
+.meter .nm{flex:1;font-weight:600;font-size:14px;min-width:0}
+.meter .bars{display:flex;gap:4px}
+.meter .bar{width:44px;height:8px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--pri);border-radius:5px}
+.meter .grad{font-size:11px;font-weight:700;color:var(--ok)}
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 4px;width:100%;text-align:left}
+.ck .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--pri);margin-top:2px;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.ck.on .box{background:var(--pri)}
+.take{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.take:last-child{border:0}
+.take .nm{flex:1;font-weight:600}
+.take .iconbtn{width:34px;height:34px;background:var(--pri-soft);color:var(--pri-deep);border-radius:10px}
+.take .iconbtn svg{width:16px;height:16px}
+.tok{padding:1px 4px;border-radius:5px}
+.tok.g{background:#E6F4EC}.tok.b{background:#FBEAE8}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:10px 0}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.heat i.f{background:var(--pri)}
+.statrow{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 2px}
+.stat{flex:1;min-width:96px;background:var(--pri-soft);border-radius:14px;padding:12px;text-align:center}
+.stat .v{font-size:22px;font-weight:800;color:var(--pri-deep)}
+.stat .k{font-size:12px;color:var(--mut);font-weight:600}
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pri)}
+textarea,select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font:15px var(--sans);max-width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+input[type=range]{accent-color:var(--pri);width:100%}
+.coachcard{border-left:4px solid var(--mark);background:var(--mark-soft);border-radius:12px;padding:13px 15px;margin:0 0 14px;font-size:14.5px}
+.coachcard b.lead{display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--pri-deep)}
+.empty{color:var(--mut);text-align:center;padding:18px 0;font-size:14px}
+.field{margin:0 0 16px}
+.field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.ratebtn{flex:1;padding:12px 4px;border-radius:12px;background:var(--pri-soft);color:var(--pri-deep);font-weight:800;font-size:18px}
+.ratebtn.on{background:var(--pri);color:#fff}
+</style>
+</head>
+<body>
+<header id="top">
+  <button id="back" class="iconbtn" aria-label="Back"></button>
+  <div class="brand">Accent <em>Coach</em></div>
+  <div class="spacer"></div>
+  <button id="stopspk" class="iconbtn" aria-label="Stop audio" style="display:none"></button>
+</header>
+<main id="app" aria-live="polite"></main>
+<nav id="nav" aria-label="Sections"></nav>
+
+<script>
+"use strict";
+const CT = {"targets": [{"id": "t_ii", "name": "Short I vs Long E", "kind": "contrast", "prior": 0.95, "glyph": "ɪ", "cue": "Relax and shorten ɪ; ij is tense with a glide.", "zh": "Mandarin 衣 is tense like ij — drop the tongue slightly and cut it short for ɪ.", "earWords": [["ship", "sheep"], ["sit", "seat"], ["fill", "feel"], ["live", "leave"], ["chip", "cheap"], ["bit", "beat"]], "earSents": [["He's living here.", "He's leaving here."], ["Did you slip?", "Did you sleep?"], ["Fill the form first.", "Feel the form first."], ["It's a big ship.", "It's a big sheep."]], "saySet": ["I still need six minutes to finish this.", "The team will fix the billing issue this evening.", "This little clinic gives quick visits in the city.", "If it's still busy, we'll simply skip this visit.", "His sister is still filling in the missing figures.", "If it fits, ship this printed list with the invoice.", "Which film did you pick for the trip?", "I did think this big interview finished pretty quickly."], "asrTokens": ["ship", "sit", "fill", "live", "bit", "six", "finish", "this", "fix", "billing", "quick", "city", "skip", "fits", "which", "pick", "did", "think", "trip", "minutes", "still", "visit", "sister", "filling", "missing", "figures", "little", "big", "printed", "list", "invoice", "interview", "finished"], "warmup": ["Corners-wide smile, then relax — five times.", "Slow 'ee–ih' ladder, five steps down."]}, {"id": "t_ae", "name": "Wide Short A vs Short E", "kind": "contrast", "prior": 0.8, "glyph": "æ", "cue": "Jaw wider than feels polite, tongue low-front, keep it brief.", "zh": "No æ in Mandarin — the usual stand-in is ɛ, which merges bad and bed. Width is the fix.", "earWords": [["bad", "bed"], ["man", "men"], ["sat", "set"], ["had", "head"], ["pan", "pen"], ["gas", "guess"]], "earSents": [["I need a pen.", "I need a pan."], ["The men left early.", "The man left early."], ["He sat it down.", "He set it down."], ["Hand me the pack.", "Hand me the peck."]], "saySet": ["Half the staff had a snack after the standup.", "That plan actually matches what the managers asked.", "My dad packed the bags and grabbed a map.", "The cat sat on my black jacket again.", "Can you hand me back that last flat package?", "Sam had a bad batch of apples on Saturday.", "The band practiced past ten and I was mad.", "Ask Jan to add the tax to that amount."], "asrTokens": ["bad", "man", "sat", "had", "pan", "gas", "half", "staff", "snack", "plan", "matches", "asked", "dad", "packed", "bags", "grabbed", "map", "cat", "black", "jacket", "hand", "back", "last", "package", "batch", "apples", "band", "mad", "ask", "add", "tax", "past", "practiced", "flat"], "warmup": ["Jaw drops with a sideways stretch, five times.", "'eh → aa' widen slowly, five times."]}, {"id": "t_oh", "name": "Short O vs Short U", "kind": "contrast", "prior": 0.6, "glyph": "ɒ", "cue": "Dentist mouth: jaw drops, lips slack — never rounded.", "zh": "Pinyin o/uo trains rounded lips; unround completely and open more than for ʌ.", "earWords": [["cop", "cup"], ["shot", "shut"], ["lock", "luck"], ["hot", "hut"], ["collar", "color"], ["dock", "duck"]], "earSents": [["I need a cup.", "I need a cop."], ["The door is shut.", "The door is shot."], ["Nice color.", "Nice collar."], ["Look at the duck.", "Look at the dock."]], "saySet": ["The shop probably locks the doors at nine o'clock.", "Drop the box on the top shelf, not the bottom.", "The coffee got hot, so John swapped the pot.", "A lot of stock got lost from the docks.", "Tom's job is to watch the shop on Mondays.", "The clock stopped, so the doctor was not on time.", "Knock softly — the boss is on a long call.", "We got common problems solved on the spot."], "asrTokens": ["shop", "locks", "o'clock", "drop", "box", "top", "bottom", "hot", "pot", "lot", "stock", "lost", "docks", "job", "watch", "clock", "stopped", "doctor", "not", "knock", "boss", "long", "got", "common", "problems", "solved", "spot"], "warmup": ["Silent yawn, three times.", "Mirror check: no lip rounding on 'hot', five reps."]}, {"id": "t_uu", "name": "Lax Short U vs Long U", "kind": "contrast", "prior": 0.55, "glyph": "ʊ", "cue": "Loosen the lips, sag the tongue from uw, keep it short.", "zh": "Mandarin 烏 is tense and tightly rounded — 'pull' must feel lazier than 'pool'.", "earWords": [["full", "fool"], ["pull", "pool"], ["look", "Luke"], ["could", "cooed"], ["soot", "suit"], ["stood", "stewed"]], "earSents": [["Pull it now.", "Pool it now."], ["He stood there quietly.", "He stewed there quietly."], ["That's a nice suit.", "That's a nice soot."]], "saySet": ["Look, the cookbook should be on that wooden shelf.", "He took a good look before he pulled it out.", "The woman put the sugar by the cookies.", "You should look for a good woolen hood.", "The cook shook the pan and took it off.", "I couldn't push the bookshelf without your help.", "He stood on one foot and pulled the wood.", "Would you put the full bucket by the bushes?"], "asrTokens": ["full", "pull", "look", "could", "stood", "cookbook", "should", "wooden", "took", "good", "pulled", "put", "sugar", "cookies", "woolen", "hood", "cook", "shook", "couldn't", "push", "bookshelf", "foot", "wood", "would", "bucket", "bushes"], "warmup": ["Tight 'oo' then loosen halfway, five times.", "Feel the larynx drop on 'good', three reps."]}, {"id": "t_ng", "name": "Final N vs NG", "kind": "contrast", "prior": 0.85, "glyph": "ŋ", "cue": "N: tongue tip lands on the ridge and holds. NG: back of tongue rises, tip stays down.", "zh": "Mandarin has ŋ finals — the risk runs the other way: finish final N with real tip contact, and never add a g after ŋ.", "earWords": [["thin", "thing"], ["ban", "bang"], ["sin", "sing"], ["ran", "rang"], ["win", "wing"], ["ton", "tongue"]], "earSents": [["They sing here.", "They sin here."], ["The bell rang.", "The bell ran."], ["That's a big win.", "That's a big wing."], ["Don't ban it.", "Don't bang it."]], "saySet": ["Bring the sign in when the morning meeting is running.", "She's been planning on winning since the beginning.", "The young man kept singing during the long evening.", "Something is wrong with the printing on this thing.", "Turn it down when the phone rings again.", "I'm running between meetings all morning and evening.", "One string on the swing is hanging down.", "The main plan is coming along, nothing is done wrong."], "asrTokens": ["thin", "thing", "ban", "bang", "sing", "ran", "rang", "win", "wing", "bring", "sign", "morning", "meeting", "running", "planning", "winning", "beginning", "young", "singing", "long", "evening", "something", "wrong", "printing", "turn", "phone", "rings", "string", "swing", "hanging", "main", "plan", "coming", "nothing", "done"], "warmup": ["Hold 'nnn', feel the tip on the ridge, three times.", "Switch 'ng–n–ng' slowly, five times."]}, {"id": "t_final_voice", "name": "Final voiced consonants", "kind": "contrast", "prior": 0.9, "glyph": "z", "cue": "Keep the buzz through the last consonant; stretch the vowel before it.", "zh": "Mandarin b/d/g are voiceless-unaspirated, so English finals devoice: cab→cap, prize→price. Buzz to the very end.", "earWords": [["cab", "cap"], ["bag", "back"], ["prize", "price"], ["save", "safe"], ["dog", "dock"], ["bed", "bet"]], "earSents": [["Grab your bag.", "Grab your back."], ["What a prize.", "What a price."], ["The cab is here.", "The cap is here."], ["I made a bed.", "I made a bet."]], "saySet": ["I saved the files and closed the old drive.", "His dog grabbed the bag and hid behind the shed.", "Please leave the keys and grab the red badge.", "The kids played cards in the yard as planned.", "We moved the beds and cleaned the rugs.", "She paid the bills and mailed the signed forms.", "The judge changed his mind at the end.", "Load the goods and close the big doors."], "asrTokens": ["cab", "bag", "prize", "save", "dog", "bed", "saved", "files", "closed", "drive", "grabbed", "hid", "shed", "leave", "keys", "grab", "red", "badge", "kids", "played", "cards", "yard", "planned", "moved", "beds", "cleaned", "rugs", "paid", "bills", "mailed", "signed", "judge", "changed", "mind", "end", "load", "goods", "close", "big", "doors"], "warmup": ["Hand on throat: switch z–s and feel the buzz, five times.", "Long vowel 'baaag', three reps."]}, {"id": "t_th", "name": "TH vs S and F", "kind": "contrast", "prior": 0.85, "glyph": "θ", "cue": "Tongue tip lightly between the teeth; air leaks over it — a soft sound, not a strong one.", "zh": "θ doesn't exist in Mandarin; 'think' drifts to 'sink'. If ASR keeps hearing s, the tip isn't reaching the teeth.", "earWords": [["think", "sink"], ["math", "mass"], ["path", "pass"], ["mouth", "mouse"], ["three", "free"], ["thought", "sought"]], "earSents": [["Take the path.", "Take the pass."], ["Open your mouth.", "Open your mouse."], ["Three tickets, please.", "Free tickets, please."], ["It's the truth.", "It's the truce."]], "saySet": ["I think both methods are worth another thought.", "Thanks for the thorough math review on Thursday afternoon.", "The third thing on the list is worth thinking through.", "My brother and mother are both healthy, thankfully.", "They think the weather this month is rather smooth.", "Nothing beats a warm bath on a cold Thursday.", "I thought the author's theory was thin but truthful.", "Everything together weighs less than three thousand this month."], "asrTokens": ["think", "math", "path", "mouth", "three", "thought", "both", "methods", "worth", "thanks", "thorough", "Thursday", "third", "thing", "thinking", "through", "brother", "mother", "healthy", "thankfully", "weather", "month", "rather", "smooth", "nothing", "bath", "author's", "theory", "thin", "truthful", "everything", "together", "thousand"], "warmup": ["Mirror: tongue tip visible on 'th', five times.", "Slow 's → th' slide, five reps."]}, {"id": "t_rl", "name": "R vs L", "kind": "contrast", "prior": 0.5, "glyph": "r", "cue": "R: the tongue tip curls back and floats — it never touches. L: the tip touches the ridge.", "zh": "Taiwanese Mandarin r is soft and l-like; the contact / no-contact difference is the whole game.", "earWords": [["light", "right"], ["load", "road"], ["fly", "fry"], ["collect", "correct"], ["glass", "grass"], ["lock", "rock"]], "earSents": [["That's the wrong road.", "That's the wrong load."], ["It's time to fly.", "It's time to fry."], ["Cut the grass.", "Cut the glass."], ["Collect the answers.", "Correct the answers."]], "saySet": ["Please read the last three lines really slowly.", "The library is right along the river road.", "Laura will probably arrive a little early on Friday.", "Roll the blue barrel across the parking lot.", "The rules clearly allow a longer lunch break.", "Larry replaced the broken lock on the rear door.", "Her older brother rarely plays the electric guitar.", "Relax — the flight leaves later than we planned."], "asrTokens": ["light", "right", "load", "road", "fly", "fry", "collect", "correct", "glass", "grass", "lock", "rock", "read", "last", "lines", "really", "library", "along", "river", "Laura", "probably", "arrive", "little", "early", "roll", "blue", "barrel", "across", "parking", "rules", "clearly", "allow", "longer", "lunch", "break", "Larry", "replaced", "broken", "rear", "older", "brother", "rarely", "plays", "electric", "relax", "flight", "leaves", "later", "planned"], "warmup": ["'l–r–l' switch with a no-touch check, five times.", "Slow 'arrrr' curl, three reps."], "gated": true}, {"id": "p_stress", "name": "Sentence stress & focus", "kind": "prosody", "prior": 0.9, "glyph": "◆", "cue": "One word per thought group wins: longer, louder, higher. Everything else deflates.", "zh": "Mandarin gives each syllable equal time and its own tone; English spends nearly all its energy on one focus word.", "earWords": [], "earSents": [], "saySet": ["I can ^finish it, but not by ^Friday.", "^You asked for the report — I sent it ^yesterday.", "We ^can move the demo, | if the ^client agrees.", "I didn't say it was ^easy — I said it was ^possible.", "The ^numbers look fine; | the ^timeline doesn't.", "She wanted the ^blue one, | not the ^new one.", "I'll handle the ^slides | if you handle the ^questions.", "It's not ^my decision — it's ^ours."], "asrTokens": [], "warmup": ["Hum the melody of a sentence before saying it, twice.", "Clap only the focus words in three sentences."], "stressItems": [{"t": "I didn't say he took it.", "ans": "he", "opts": ["he", "took", "say"]}, {"t": "I didn't say he took it.", "ans": "took", "opts": ["didn't", "took", "it"]}, {"t": "She bought the tickets.", "ans": "She", "opts": ["She", "bought", "tickets"]}, {"t": "She bought the tickets.", "ans": "tickets", "opts": ["She", "bought", "tickets"]}, {"t": "We need it today.", "ans": "today", "opts": ["We", "need", "today"]}, {"t": "We need it today.", "ans": "need", "opts": ["We", "need", "today"]}, {"t": "Is that your final answer?", "ans": "that", "opts": ["that", "final", "answer"]}, {"t": "Is that your final answer?", "ans": "final", "opts": ["that", "final", "answer"]}]}, {"id": "p_schwa", "name": "Reductions & schwa", "kind": "prosody", "prior": 0.85, "glyph": "ə", "cue": "Unstressed syllables collapse toward the lazy ə — aim at rest, not at spelling.", "zh": "The sound exists in 的/了; the new habit is using it in most unstressed English syllables.", "earWords": [], "earSents": [], "saySet": ["The system can support a camera at the entrance.", "I was about to suggest a completely different approach.", "The police officer gave a general answer about the problem.", "A banana and a chocolate bar are a common combination.", "The purpose of the lesson was to develop better balance.", "Tonight the family gathered around the television again.", "An amount of extra effort can improve the final result.", "The doctor listened for a moment and offered a suggestion."], "asrTokens": [], "warmup": ["Floppy-jaw 'uh-uh-uh', five times.", "Say 'photograph → photographer' and feel the stress move, twice."], "schwaItems": [{"w": "about", "sylls": ["a", "bout"], "ans": 0}, {"w": "ago", "sylls": ["a", "go"], "ans": 0}, {"w": "support", "sylls": ["sup", "port"], "ans": 0}, {"w": "system", "sylls": ["sys", "tem"], "ans": 1}, {"w": "camera", "sylls": ["cam", "er", "a"], "ans": 1}, {"w": "police", "sylls": ["po", "lice"], "ans": 0}, {"w": "banana", "sylls": ["ba", "na", "na"], "ans": 0}, {"w": "chocolate", "sylls": ["choc", "o", "late"], "ans": 1}, {"w": "purpose", "sylls": ["pur", "pose"], "ans": 1}, {"w": "lemon", "sylls": ["lem", "on"], "ans": 1}]}, {"id": "p_clusters", "name": "Clusters & endings", "kind": "prosody", "prior": 0.8, "glyph": "st", "cue": "Consonants glue with zero vowel between; -s and -ed endings must survive.", "zh": "Mandarin syllables never stack consonants — the tiny inserted ə ('closed-uh') and dropped endings are the two habits to kill.", "earWords": [["asked", "ask"], ["closed", "close"], ["streets", "street"], ["months", "month"], ["desks", "desk"], ["helped", "help"]], "earSents": [["He asked twice.", "He asks twice."], ["She closed the shops.", "She closes the shop."], ["It helped a lot.", "It helps a lot."]], "saySet": ["He asked the departments to send last month's drafts.", "The streets stayed crowded until the shops closed.", "She grasped the facts and asked the strongest questions.", "The tests lasted three months and helped most students.", "We split the tasks across the first three sprints.", "The guests parked next to the twisted old posts.", "It costs less if the products get shipped in batches.", "The desks arrived scratched, so we asked for replacements."], "asrTokens": ["asked", "closed", "streets", "months", "desks", "helped", "departments", "last", "drafts", "stayed", "crowded", "shops", "grasped", "facts", "strongest", "questions", "tests", "lasted", "students", "split", "tasks", "first", "sprints", "guests", "parked", "next", "twisted", "posts", "costs", "products", "shipped", "batches", "arrived", "scratched", "replacements"], "warmup": ["'str-str-str' as one gesture, five times.", "Whisper '-sts' endings, five reps."]}, {"id": "p_link", "name": "Linking C→V", "kind": "prosody", "prior": 0.6, "glyph": "‿", "cue": "A final consonant belongs to the next word's vowel: turn‿it‿off.", "zh": "Resist the Mandarin habit of clean syllable borders — let words leak into each other.", "earWords": [], "earSents": [], "saySet": ["Turn‿it‿off and put‿it‿away.", "I'll pick‿it‿up‿in‿an hour.", "Hand‿it‿over and check‿it‿again.", "We ran‿out‿of milk‿an hour ago.", "Look‿it‿up and read‿it‿aloud.", "She figured‿it‿out‿on her own.", "Break‿it‿into steps and work‿on‿it.", "Drop‿us‿an email when you get‿in."], "asrTokens": [], "warmup": ["Slow-motion glue at half speed, three phrases.", "Say 'an apple' as 'a-napple', three times."]}, {"id": "p_flap", "name": "Flap T", "kind": "reduction", "prior": 0.5, "glyph": "ɾ", "cue": "T between vowels becomes one ultrafast d-tap: butter → budder.", "zh": "Lighter than a Mandarin d and much lighter than l — the tongue barely lands.", "earWords": [], "earSents": [], "saySet": ["I got a little water at the meeting.", "Put it on a better letter later.", "My daughter bought a bottle of butter.", "It's getting hotter, so shut the shutters a little.", "The waiter wrote it on a bit of paper.", "What a pretty city — I noticed it immediately.", "Set it up later and let it settle.", "He's a better writer than a critic."], "asrTokens": [], "warmup": ["Featherweight 'dadada', five times.", "Swap 'butter / ladder' quickly, three times."]}, {"id": "p_cant", "name": "Can vs can't", "kind": "reduction", "prior": 0.5, "glyph": "k", "cue": "can = weak /kən/ with the verb stressed; can't = full vowel, cut short, verb still stressed.", "zh": "Don't hunt for the t — length and vowel quality carry the difference.", "earWords": [], "earSents": [["I can go tonight.", "I can't go tonight."], ["She can hear you.", "She can't hear you."], ["We can make it.", "We can't make it."], ["You can park here.", "You can't park here."]], "saySet": ["I can send it now, but I can't print it.", "She can join early; she can't stay late.", "We can start today if you can't wait.", "You can call me, but I can't promise an answer.", "He can cook, but he can't follow a recipe.", "They can see the file; they can't edit it.", "I can explain it again if you can't follow.", "We can walk there, but we can't carry everything."], "asrTokens": ["can", "can't"], "warmup": ["Contrast 'k'n — CAN'T', five times.", "Throat check: no full vowel in weak 'can', three reps."]}], "passages": [{"id": "p_m0", "title": "A quick visit", "register": "daily", "groups": [{"t": "Read aloud an excerpt from a book", "stress": [6], "link": [[0, 1], [1, 2], [2, 3], [4, 5]]}, {"t": "or news article and have your coach", "stress": [6], "link": [[1, 2]]}, {"t": "point it out to you every time", "stress": [6], "link": [[0, 1], [1, 2]]}, {"t": "you pronounce Short I differently.", "stress": [4], "link": [[2, 3]]}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "Swing Trading: Capturing Market Swings for Profit", "stress": [6], "link": []}, {"t": "Swing trading is a popular trading strategy", "stress": [6], "link": [[1, 2], [2, 3]]}, {"t": "employed by traders and investors seeking to", "stress": [5], "link": [[2, 3], [3, 4]]}, {"t": "profit from the short to medium-term fluctuations", "stress": [6], "link": []}, {"t": "in financial markets.", "stress": [2], "link": []}], "src": "course"}, {"id": "p_m1", "title": "Everyday sounds", "register": "daily", "groups": [{"t": "Read aloud an excerpt from a book", "stress": [6], "link": [[0, 1], [1, 2], [2, 3], [4, 5]]}, {"t": "or news article and have your coach", "stress": [6], "link": [[1, 2]]}, {"t": "point it out to you every time", "stress": [6], "link": [[0, 1], [1, 2]]}, {"t": "you pronounce Schwa differently.", "stress": [3], "link": []}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "Elevating Business Success through Modern Web and", "stress": [5], "link": [[5, 6]]}, {"t": "App Design Imagine this scenario:", "stress": [4], "link": [[1, 2]]}, {"t": "you're in search of a new pair", "stress": [6], "link": [[3, 4]]}, {"t": "of sneakers, and you decide to explore", "stress": [6], "link": [[1, 2]]}, {"t": "a few online stores.", "stress": [3], "link": []}], "src": "course"}, {"id": "p_m2", "title": "Keep the buzz", "register": "daily", "groups": [{"t": "Read a book or a news article", "stress": [6], "link": [[0, 1], [2, 3], [5, 6]]}, {"t": "aloud and have your coach point out", "stress": [5], "link": [[0, 1], [5, 6]]}, {"t": "to you when you voice a voiceless", "stress": [6], "link": []}, {"t": "consonant or vice versa.", "stress": [3], "link": [[0, 1]]}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "### The Buzz About Beekeeping ### Beekeeping,", "stress": [6], "link": [[2, 3]]}, {"t": "or apiculture, is an ancient practice that", "stress": [5], "link": [[2, 3], [3, 4]]}, {"t": "has evolved significantly over the centuries.", "stress": [5], "link": [[0, 1]]}], "src": "course"}, {"id": "p_m3", "title": "Morning rhythm", "register": "daily", "groups": [{"t": "Read aloud an excerpt from a book", "stress": [6], "link": [[0, 1], [1, 2], [2, 3], [4, 5]]}, {"t": "or news article and have your coach", "stress": [6], "link": [[1, 2]]}, {"t": "point it out to you every time", "stress": [6], "link": [[0, 1], [1, 2]]}, {"t": "you pronounce NG differently.", "stress": [3], "link": []}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "The Enchanting Power of Singing From the", "stress": [4], "link": []}, {"t": "early days of humanity to the present,", "stress": [6], "link": [[1, 2]]}, {"t": "singing has been an integral part of", "stress": [5], "link": [[2, 3], [3, 4], [5, 6]]}, {"t": "human expression and communication.", "stress": [3], "link": [[0, 1], [1, 2]]}], "src": "course"}, {"id": "p_m4", "title": "Plans and snacks", "register": "daily", "groups": [{"t": "Read aloud an excerpt from a book", "stress": [6], "link": [[0, 1], [1, 2], [2, 3], [4, 5]]}, {"t": "or news article and have your coach", "stress": [6], "link": [[1, 2]]}, {"t": "point it out to you every time", "stress": [6], "link": [[0, 1], [1, 2]]}, {"t": "you say Wide Short A differently.", "stress": [5], "link": [[3, 4]]}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "Crafting Successful Business Strategies In the dynamic", "stress": [6], "link": [[3, 4]]}, {"t": "landscape of today's business world,", "stress": [4], "link": []}, {"t": "developing effective strategies is essential for long-term success.", "stress": [7], "link": [[0, 1], [2, 3], [3, 4]]}], "src": "course"}, {"id": "p_m5", "title": "Steady air", "register": "daily", "groups": [{"t": "Read a book or a news article", "stress": [6], "link": [[0, 1], [2, 3], [5, 6]]}, {"t": "aloud and have your coach give you", "stress": [5], "link": [[0, 1]]}, {"t": "feedback on breath control.", "stress": [3], "link": [[0, 1]]}, {"t": "You can use the article below or", "stress": [5], "link": [[1, 2]]}, {"t": "any other passage of your choice.", "stress": [5], "link": []}, {"t": "The Surprising Power of Daydreaming When people", "stress": [6], "link": []}, {"t": "think about productivity,", "stress": [2], "link": [[0, 1]]}, {"t": "they often picture someone with a perfectly", "stress": [6], "link": []}, {"t": "organized desk, a rigid schedule,", "stress": [4], "link": [[1, 2]]}, {"t": "and a laser-sharp focus on their goals—but", "stress": [6], "link": [[0, 1], [3, 4]]}, {"t": "real creativity often comes not during structured", "stress": [6], "link": []}, {"t": "work sessions, but in the", "stress": [1], "link": [[2, 3]]}], "src": "course"}, {"id": "p_a0", "title": "Standup update", "register": "work", "groups": [{"t": "Yesterday I finished the report", "stress": [2], "link": []}, {"t": "and sent‿it to the team.", "stress": [4], "link": []}, {"t": "Today I'm testing the update", "stress": [2], "link": []}, {"t": "and fixing a small login issue.", "stress": [4], "link": [[1, 2], [4, 5]]}, {"t": "One thing is blocking me:", "stress": [3], "link": [[1, 2]]}, {"t": "I still need access to the shared", "stress": [3], "link": [[2, 3]]}, {"t": "folder.", "stress": [0], "link": []}, {"t": "If I get‿it by noon,", "stress": [4], "link": [[0, 1]]}, {"t": "I can close this task today.", "stress": [5], "link": []}], "src": "coach"}, {"id": "p_a1", "title": "Polite disagreement", "register": "work", "groups": [{"t": "I see your point,", "stress": [3], "link": []}, {"t": "and the plan is mostly right.", "stress": [4], "link": [[2, 3]]}, {"t": "But I'm worried about the timeline.", "stress": [2], "link": [[0, 1], [2, 3]]}, {"t": "If we launch on Friday,", "stress": [4], "link": []}, {"t": "the team has no room to test.", "stress": [6], "link": []}, {"t": "Could we move‿it to Tuesday?", "stress": [4], "link": []}, {"t": "That gives‿us a full weekend", "stress": [4], "link": [[1, 2]]}, {"t": "and a much safer start.", "stress": [4], "link": [[0, 1]]}], "src": "coach"}, {"id": "p_a2", "title": "At the café", "register": "daily", "groups": [{"t": "Hi, could I get‿a medium latte,", "stress": [4], "link": [[1, 2]]}, {"t": "and one of those blueberry muffins?", "stress": [4], "link": [[0, 1]]}, {"t": "Actually, make‿it iced —", "stress": [2], "link": [[1, 2]]}, {"t": "it's pretty warm today.", "stress": [2], "link": []}, {"t": "Are you busy this morning?", "stress": [2], "link": []}, {"t": "The line was out the door", "stress": [5], "link": [[2, 3]]}, {"t": "when I walked‿in.", "stress": [2], "link": [[0, 1]]}, {"t": "Thanks a lot — have a good", "stress": [6], "link": [[0, 1]]}, {"t": "one.", "stress": [0], "link": []}], "src": "coach"}, {"id": "p_a3", "title": "Running late", "register": "daily", "groups": [{"t": "Sorry I'm late —", "stress": [2], "link": []}, {"t": "the train stopped‿at the bridge", "stress": [4], "link": []}, {"t": "for almost twenty minutes.", "stress": [3], "link": []}, {"t": "I texted you when‿it started moving,", "stress": [4], "link": []}, {"t": "but the signal kept dropping.", "stress": [4], "link": []}, {"t": "Anyway, I'm here now.", "stress": [3], "link": []}, {"t": "Let me grab‿a coffee", "stress": [3], "link": []}, {"t": "and we can start right‿a^way.", "stress": [4], "link": []}], "src": "coach"}, {"id": "p_a4", "title": "How I make tea", "register": "retell", "groups": [{"t": "First, I boil the water", "stress": [4], "link": [[0, 1]]}, {"t": "and warm the pot.", "stress": [3], "link": []}, {"t": "Then I add two spoons of leaves", "stress": [6], "link": [[0, 1], [4, 5]]}, {"t": "and pour the water in.", "stress": [4], "link": []}, {"t": "I wait about three minutes —", "stress": [4], "link": [[1, 2]]}, {"t": "any longer and it turns bitter.", "stress": [5], "link": [[2, 3]]}, {"t": "Finally I pour‿it out", "stress": [3], "link": [[2, 3]]}, {"t": "and drink‿it while it's hot.", "stress": [4], "link": []}], "src": "coach"}, {"id": "p_a5", "title": "Mornings or evenings", "register": "retell", "groups": [{"t": "I prefer mornings,", "stress": [2], "link": []}, {"t": "for two simple reasons.", "stress": [3], "link": []}, {"t": "First, my mind is clearest", "stress": [4], "link": [[2, 3]]}, {"t": "before the phone starts ringing.", "stress": [4], "link": []}, {"t": "Second, finishing work early", "stress": [3], "link": [[2, 3]]}, {"t": "leaves the evening completely free.", "stress": [4], "link": []}, {"t": "Evenings are fine for people,", "stress": [2], "link": [[0, 1]]}, {"t": "but mornings are for focus.", "stress": [4], "link": [[1, 2]]}], "src": "coach"}], "prompts": [{"id": "q_w00", "text": "Walk me through your typical Tuesday at work.", "register": "work", "tags": ["p_stress", "p_schwa"], "mode": "432ok"}, {"id": "q_w01", "text": "Describe the last thing you fixed or improved at work.", "register": "work", "tags": ["t_final_voice", "p_clusters"], "mode": "432ok"}, {"id": "q_w02", "text": "Explain your current project to a new teammate.", "register": "work", "tags": ["p_stress", "t_ii"], "mode": "432ok"}, {"id": "q_w03", "text": "What did you finish this week, and what's still open?", "register": "work", "tags": ["t_ii", "p_clusters"], "mode": "free"}, {"id": "q_w04", "text": "Describe a meeting that ran too long and why.", "register": "work", "tags": ["t_ng", "p_stress"], "mode": "432ok"}, {"id": "q_w05", "text": "How do you usually plan your mornings before work?", "register": "work", "tags": ["t_ng", "p_schwa"], "mode": "free"}, {"id": "q_w06", "text": "Tell me about a deadline you almost missed.", "register": "work", "tags": ["t_final_voice", "p_clusters"], "mode": "432ok"}, {"id": "q_w07", "text": "Explain a tool you use every day and what it does.", "register": "work", "tags": ["p_schwa", "t_th"], "mode": "432ok"}, {"id": "q_w08", "text": "What would you change about your office or workspace?", "register": "work", "tags": ["t_oh", "p_stress"], "mode": "free"}, {"id": "q_w09", "text": "Describe your manager's communication style.", "register": "work", "tags": ["p_schwa", "t_rl"], "mode": "free"}, {"id": "q_w10", "text": "Politely disagree with moving your project deadline earlier.", "register": "work", "tags": ["p_stress", "p_cant"], "mode": "free"}, {"id": "q_w11", "text": "Give a one-minute status update on anything you're building.", "register": "work", "tags": ["p_stress", "t_ii"], "mode": "432ok"}, {"id": "q_w12", "text": "Explain the difference between two roles on your team.", "register": "work", "tags": ["t_th", "p_stress"], "mode": "free"}, {"id": "q_w13", "text": "Describe the path a request takes through your product or process.", "register": "work", "tags": ["t_th", "p_clusters"], "mode": "432ok"}, {"id": "q_w14", "text": "What can and can't your team promise a customer this month?", "register": "work", "tags": ["p_cant", "t_ng"], "mode": "free"}, {"id": "q_w15", "text": "Tell me about a colleague who helped you recently.", "register": "work", "tags": ["p_flap", "t_rl"], "mode": "432ok"}, {"id": "q_w16", "text": "How do you prepare for an important presentation?", "register": "work", "tags": ["p_schwa", "p_stress"], "mode": "free"}, {"id": "q_w17", "text": "Describe a problem you solved that others had missed.", "register": "work", "tags": ["t_oh", "t_final_voice"], "mode": "432ok"}, {"id": "q_w18", "text": "What three things make a meeting actually useful?", "register": "work", "tags": ["t_th", "p_stress"], "mode": "free"}, {"id": "q_w19", "text": "Explain your hiring or onboarding process step by step.", "register": "work", "tags": ["p_clusters", "p_link"], "mode": "432ok"}, {"id": "q_w20", "text": "Describe the busiest hour of your workday.", "register": "work", "tags": ["t_final_voice", "p_flap"], "mode": "432ok"}, {"id": "q_w21", "text": "What feedback have you gotten that changed how you work?", "register": "work", "tags": ["t_final_voice", "p_stress"], "mode": "free"}, {"id": "q_w22", "text": "Pitch your product or team to a stranger in the elevator.", "register": "work", "tags": ["p_stress", "t_ii"], "mode": "432ok"}, {"id": "q_w23", "text": "Describe how you decide what to do first each day.", "register": "work", "tags": ["t_th", "p_schwa"], "mode": "free"}, {"id": "q_d00", "text": "Describe your commute this morning in detail.", "register": "daily", "tags": ["t_ng", "p_flap"], "mode": "432ok"}, {"id": "q_d01", "text": "What did you cook or eat last night?", "register": "daily", "tags": ["t_oh", "t_final_voice"], "mode": "432ok"}, {"id": "q_d02", "text": "Tell me about your neighborhood and what's nearby.", "register": "daily", "tags": ["t_rl", "p_schwa"], "mode": "432ok"}, {"id": "q_d03", "text": "Describe your favorite place to sit and read.", "register": "daily", "tags": ["t_ii", "t_rl"], "mode": "free"}, {"id": "q_d04", "text": "What's the weather like this week, and how does it change your plans?", "register": "daily", "tags": ["t_th", "p_cant"], "mode": "free"}, {"id": "q_d05", "text": "Talk about a small habit you're trying to build.", "register": "daily", "tags": ["t_ii", "p_stress"], "mode": "432ok"}, {"id": "q_d06", "text": "Describe the last photo you took and why.", "register": "daily", "tags": ["p_flap", "t_final_voice"], "mode": "free"}, {"id": "q_d07", "text": "What would a perfect Saturday look like for you?", "register": "daily", "tags": ["t_uu", "p_stress"], "mode": "432ok"}, {"id": "q_d08", "text": "Tell me about a shop or café you visit often.", "register": "daily", "tags": ["p_flap", "t_oh"], "mode": "432ok"}, {"id": "q_d09", "text": "Describe how you take care of a plant, pet, or space.", "register": "daily", "tags": ["t_th", "p_link"], "mode": "free"}, {"id": "q_d10", "text": "What did you watch recently, and was it worth it?", "register": "daily", "tags": ["t_oh", "t_th"], "mode": "free"}, {"id": "q_d11", "text": "Explain a game or sport you enjoy to a beginner.", "register": "daily", "tags": ["p_stress", "p_clusters"], "mode": "432ok"}, {"id": "q_d12", "text": "Describe a sound you hear every day at home.", "register": "daily", "tags": ["t_ng", "p_schwa"], "mode": "free"}, {"id": "q_d13", "text": "Talk about something you pulled out of a closet recently.", "register": "daily", "tags": ["t_uu", "t_final_voice"], "mode": "free"}, {"id": "q_d14", "text": "What's a food you can cook well, and one you can't?", "register": "daily", "tags": ["p_cant", "t_uu"], "mode": "free"}, {"id": "q_d15", "text": "Describe your morning routine from alarm to door.", "register": "daily", "tags": ["t_ng", "p_link"], "mode": "432ok"}, {"id": "q_d16", "text": "Tell me about a book that stuck with you.", "register": "daily", "tags": ["t_uu", "p_stress"], "mode": "432ok"}, {"id": "q_d17", "text": "What do you usually do when you can't sleep?", "register": "daily", "tags": ["p_cant", "t_ii"], "mode": "free"}, {"id": "q_d18", "text": "Describe a walk you take often — the full route.", "register": "daily", "tags": ["t_rl", "p_link"], "mode": "432ok"}, {"id": "q_d19", "text": "Talk about a gift you gave that landed well.", "register": "daily", "tags": ["t_final_voice", "t_ae"], "mode": "free"}, {"id": "q_d20", "text": "Describe your favorite bag and what's packed inside it.", "register": "daily", "tags": ["t_ae", "t_final_voice"], "mode": "free"}, {"id": "q_d21", "text": "What's a plan you had to cancel, and what happened after?", "register": "daily", "tags": ["t_ae", "p_clusters"], "mode": "432ok"}, {"id": "q_d22", "text": "Tell me about the last time you laughed really hard.", "register": "daily", "tags": ["t_rl", "t_ae"], "mode": "432ok"}, {"id": "q_d23", "text": "Describe the view from your window right now.", "register": "daily", "tags": ["t_uu", "p_stress"], "mode": "free"}, {"id": "q_r00", "text": "Retell the plot of a show or movie you finished recently.", "register": "retell", "tags": ["p_stress", "t_th"], "mode": "432ok"}, {"id": "q_r01", "text": "Summarize a news story you read this week.", "register": "retell", "tags": ["p_schwa", "t_th"], "mode": "432ok"}, {"id": "q_r02", "text": "Retell a childhood story your family still repeats.", "register": "retell", "tags": ["t_ae", "p_flap"], "mode": "432ok"}, {"id": "q_r03", "text": "Explain how to get from your home to the nearest station.", "register": "retell", "tags": ["t_ng", "p_link"], "mode": "432ok"}, {"id": "q_r04", "text": "Describe a process you know well, step by step.", "register": "retell", "tags": ["p_clusters", "p_stress"], "mode": "432ok"}, {"id": "q_r05", "text": "Retell the last conversation that changed your mind.", "register": "retell", "tags": ["t_final_voice", "p_stress"], "mode": "432ok"}, {"id": "q_r06", "text": "Summarize what you did last weekend in order.", "register": "retell", "tags": ["p_clusters", "t_ng"], "mode": "432ok"}, {"id": "q_r07", "text": "Explain a tradition or holiday to someone who's never heard of it.", "register": "retell", "tags": ["t_th", "p_schwa"], "mode": "432ok"}, {"id": "q_r08", "text": "Retell a trip that didn't go as planned.", "register": "retell", "tags": ["t_ae", "p_clusters"], "mode": "432ok"}, {"id": "q_r09", "text": "Describe how you learned a skill you're proud of.", "register": "retell", "tags": ["t_rl", "p_stress"], "mode": "432ok"}, {"id": "q_r10", "text": "Summarize your week in exactly four sentences.", "register": "retell", "tags": ["p_stress", "t_ii"], "mode": "432ok"}, {"id": "q_r11", "text": "Retell a story about good or bad luck.", "register": "retell", "tags": ["t_oh", "t_uu"], "mode": "432ok"}], "diag": {"earScreen": [{"target": "t_ii", "a": "He's living here.", "b": "He's leaving here."}, {"target": "t_ii", "a": "Did you slip?", "b": "Did you sleep?"}, {"target": "t_ii", "a": "Fill the form first.", "b": "Feel the form first."}, {"target": "t_ae", "a": "I need a pen.", "b": "I need a pan."}, {"target": "t_ae", "a": "The men left early.", "b": "The man left early."}, {"target": "t_ae", "a": "He sat it down.", "b": "He set it down."}, {"target": "t_oh", "a": "I need a cup.", "b": "I need a cop."}, {"target": "t_oh", "a": "The door is shut.", "b": "The door is shot."}, {"target": "t_oh", "a": "Nice color.", "b": "Nice collar."}, {"target": "t_uu", "a": "Pull it now.", "b": "Pool it now."}, {"target": "t_uu", "a": "He stood there quietly.", "b": "He stewed there quietly."}, {"target": "t_uu", "a": "That's a nice suit.", "b": "That's a nice soot."}, {"target": "t_ng", "a": "They sing here.", "b": "They sin here."}, {"target": "t_ng", "a": "The bell rang.", "b": "The bell ran."}, {"target": "t_ng", "a": "That's a big win.", "b": "That's a big wing."}, {"target": "t_final_voice", "a": "Grab your bag.", "b": "Grab your back."}, {"target": "t_final_voice", "a": "What a prize.", "b": "What a price."}, {"target": "t_final_voice", "a": "The cab is here.", "b": "The cap is here."}, {"target": "t_th", "a": "Take the path.", "b": "Take the pass."}, {"target": "t_th", "a": "Open your mouth.", "b": "Open your mouse."}, {"target": "t_th", "a": "Three tickets, please.", "b": "Free tickets, please."}, {"target": "t_rl", "a": "That's the wrong road.", "b": "That's the wrong load."}, {"target": "t_rl", "a": "It's time to fly.", "b": "It's time to fry."}, {"target": "t_rl", "a": "Cut the grass.", "b": "Cut the glass."}], "baselineText": "Tracy has taken every opportunity available to continue her English education. This interest, however, went far beyond language arts. She wanted to learn how to talk with people on a personal and cultural level. Even now, she is a good student who is always dedicated to the task at hand, allowing the experience to mold her knowledge and skills. Tracy understands that learning useful things takes effort and is not automatic. When she sets a goal for herself, she points her face forward and drives herself to climb to the top.", "traps": [{"t": "I can't come to the meeting today.", "tokens": ["can't"]}, {"t": "She's living in that city now.", "tokens": ["living"]}, {"t": "Please sit in the front seat.", "tokens": ["sit", "seat"]}, {"t": "I think the boat will sink.", "tokens": ["think", "sink"]}, {"t": "Ten men set the pans down.", "tokens": ["ten", "men", "set", "pans"]}, {"t": "He locked the shop at nine o'clock.", "tokens": ["locked", "shop", "o'clock"]}, {"t": "She pulled the kids out of the pool.", "tokens": ["pulled", "pool"]}, {"t": "Bring that thing when the bell rings.", "tokens": ["bring", "thing", "rings"]}, {"t": "I closed the fridge and grabbed the eggs.", "tokens": ["closed", "grabbed", "eggs"]}, {"t": "The first street lights turned on last night.", "tokens": ["first", "street", "lights", "turned", "last", "night"]}]}, "cycle": ["p_stress", "p_schwa", "p_clusters", "p_link", "p_flap", "p_cant"]};
+
+/* ---------- icons ---------- */
+const I={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 2"/></svg>',
+ gym:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M7 8v8M17 8v8M3.5 10v4M20.5 10v4"/></svg>',
+ prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V4M16 19v-7M21 19H3"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.15-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0 0 14.06 5L13.7 2.5h-3.4L9.94 5a7 7 0 0 0-2.44 1.4l-2.35-.95-2 3.46 2 1.55A7 7 0 0 0 5 12c0 .48.05.94.15 1.4l-2 1.55 2 3.46 2.35-.95c.72.62 1.55 1.1 2.44 1.4l.36 2.64h3.4l.36-2.64a7 7 0 0 0 2.44-1.4l2.35.95 2-3.46-2-1.55c.1-.46.15-.92.15-1.4z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2c-.7-.4-1.6.1-1.6.9z"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ ab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M4 12h6M4 17h9M17 5v14m0 0l-3-3m3 3l3-3"/></svg>',
+ ear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 10a6 6 0 1 1 12 0c0 3-2.5 3.6-2.5 6a3 3 0 0 1-6 0"/><path d="M9.5 10a2.5 2.5 0 0 1 5 0"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+
+/* ---------- state ---------- */
+const KEY="accentcoach_v2";
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.profile=S.profile||null;
+S.meters=S.meters||{}; S.sched=Object.assign({sessionCount:0,lastCkDays:0,ck:0,cycleIdx:0},S.sched||{});
+S.log=S.log||{}; S.done=S.done||{}; S.doneP=S.doneP||{}; S.doneQ=S.doneQ||{};
+S.set=Object.assign({voice:"",rate:.92,hl:true},S.set||{});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+const logDay=()=>{if(!S.log[today()]){S.log[today()]=1;save();}};
+const loggedDays=()=>Object.keys(S.log).length;
+document.body.classList.toggle("nohl",!S.set.hl);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,cls,html)=>{const e=document.createElement(t);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=h=>{const d=el("div","",h);return d.textContent.replace(/·/g,",").replace(/\s+/g," ").trim()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const byId={};CT.targets.forEach(t=>byId[t.id]=t);
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const daysSince=ts=>ts?Math.floor((Date.now()-ts)/864e5):99;
+
+/* ---------- meters ---------- */
+function M(id){if(!S.meters[id])S.meters[id]={ear:[],prod:[],asr:[],seen:0,lastAt:0,grad:0};return S.meters[id]}
+function mpush(id,kind,val){const m=M(id);m[kind].push(val);if(m[kind].length>20)m[kind].shift();m.lastAt=Date.now();m.seen++;save();}
+function macc(id,kind){const a=M(id)[kind];if(!a.length)return null;
+  return a.reduce((x,y)=>x+ (kind==="prod"? y/3 : (y?1:0)),0)/a.length;}
+const pct=v=>v==null?"–":Math.round(v*100)+"%";
+
+/* ---------- speech hygiene + TTS (ported v1) ---------- */
+function sayify(t){
+  t=String(t).replace(/[•●▪→✓|*_#^‿]+/g," ").replace(/·/g,", ");
+  t=t.replace(/^\s*\d+[.)]\s*/,"");
+  if(t.length<100)t=t.replace(/\s*\([^)]*\)/g," ");
+  t=t.replace(/\s+,/g,",").replace(/,{2,}/g,",").replace(/\s+/g," ").trim();
+  if(t&&t.length<60&&!/[.!?…]$/.test(t))t+=".";
+  return t;
+}
+const TTS={
+ voices:[],curEl:null,
+ load(){this.voices=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^en/i.test(v.lang));},
+ pick(){if(!this.voices.length)this.load();
+   let v=this.voices.find(v=>v.name===S.set.voice);
+   if(!v)v=this.voices.find(v=>/en[-_]US/i.test(v.lang)&&/female|samantha|aria|jenny|zira|allison/i.test(v.name));
+   if(!v)v=this.voices.find(v=>/en[-_]US/i.test(v.lang));
+   return v||this.voices[0]||null;},
+ chunks(t){const parts=t.match(/[^.!?;:\n]+[.!?;:]?/g)||[t];const out=[];let buf="";
+   for(let p of parts){p=p.trim();if(!p)continue;
+     if((buf+" "+p).length>170){if(buf)out.push(buf);buf=p;
+       while(buf.length>170){out.push(buf.slice(0,170));buf=buf.slice(170);}}
+     else buf=buf?buf+" "+p:p;}
+   if(buf)out.push(buf);return out;},
+ speak(text,elm,rate){this.stop();logDay();
+   text=sayify(text);window.__say=text;
+   if(!text)return;
+   this.curEl=elm||null;if(elm)elm.classList.add("speaking");
+   $("#stopspk").style.display="inline-flex";
+   if(!window.speechSynthesis){this.done();return;}
+   const v=this.pick();const chunks=this.chunks(text);let i=0;
+   const next=()=>{if(i>=chunks.length){this.done();return;}
+     const u=new SpeechSynthesisUtterance(chunks[i++]);
+     if(v)u.voice=v;u.lang=(v&&v.lang)||"en-US";u.rate=rate||S.set.rate;
+     u.onend=next;u.onerror=()=>this.done();speechSynthesis.speak(u);};
+   next();},
+ done(){if(this.curEl)this.curEl.classList.remove("speaking");this.curEl=null;
+   $("#stopspk").style.display="none";},
+ stop(){if(window.speechSynthesis)speechSynthesis.cancel();this.done();},
+ speakThen(text,cb,rate){this.stop();
+   text=sayify(text);window.__say=text;
+   if(!text||!window.speechSynthesis){this.done();cb&&cb();return;}
+   $("#stopspk").style.display="inline-flex";
+   const v=this.pick();const chunks=this.chunks(text);let i=0;
+   const next=()=>{if(i>=chunks.length){this.done();cb&&cb();return;}
+     const u=new SpeechSynthesisUtterance(chunks[i++]);if(v)u.voice=v;
+     u.lang=(v&&v.lang)||"en-US";u.rate=rate||S.set.rate;
+     u.onend=next;u.onerror=()=>{this.done();cb&&cb();};speechSynthesis.speak(u);};
+   next();}
+};
+if("speechSynthesis" in window){TTS.load();speechSynthesis.onvoiceschanged=()=>TTS.load();}
+document.addEventListener("click",e=>{const s=e.target.closest(".spk");if(!s)return;
+  const t=s.dataset.say||strip(s.innerHTML);if(t)TTS.speak(t,s);});
+$("#stopspk").innerHTML=I.stop;$("#stopspk").onclick=()=>TTS.stop();
+
+/* ---------- audio store (IndexedDB w/ memory fallback) ---------- */
+const IDB={mem:new Map(),memId:1,db:null,
+ open(){return new Promise(res=>{
+   if(!window.indexedDB){res(null);return;}
+   const rq=indexedDB.open("ac2audio",1);
+   rq.onupgradeneeded=()=>rq.result.createObjectStore("rec",{keyPath:"id",autoIncrement:true});
+   rq.onsuccess=()=>{this.db=rq.result;res(this.db);};
+   rq.onerror=()=>res(null);});},
+ async put(rec){if(!this.db)await this.open();
+   if(!this.db){rec.id=this.memId++;this.mem.set(rec.id,rec);return rec.id;}
+   return new Promise(res=>{const tx=this.db.transaction("rec","readwrite");
+     const rq=tx.objectStore("rec").add(rec);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null);});},
+ async all(kind){if(!this.db)await this.open();
+   if(!this.db)return [...this.mem.values()].filter(r=>!kind||r.kind===kind);
+   return new Promise(res=>{const out=[];const tx=this.db.transaction("rec","readonly");
+     const rq=tx.objectStore("rec").openCursor();
+     rq.onsuccess=()=>{const c=rq.result;if(c){if(!kind||c.value.kind===kind)out.push(c.value);c.continue();}else res(out);};
+     rq.onerror=()=>res(out);});}
+};
+function playBlob(blob,cb){try{const a=new Audio(URL.createObjectURL(blob));
+  a.onended=()=>cb&&cb();const p=a.play();if(p&&p.catch)p.catch(()=>cb&&cb());return a;
+ }catch(e){cb&&cb();return null;}}
+
+/* ---------- recorder ---------- */
+const REC={mr:null,stream:null,chunks:[],t0:0,
+ can(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);},
+ secure(){return window.isSecureContext!==false;},
+ async start(){if(!this.can())throw new Error("no-mic");
+   this.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4",""].find(m=>!m||MediaRecorder.isTypeSupported(m));
+   this.mr=new MediaRecorder(this.stream,mime?{mimeType:mime}:undefined);
+   this.chunks=[];this.t0=Date.now();
+   this.mr.ondataavailable=e=>e.data&&e.data.size&&this.chunks.push(e.data);
+   this.mr.start();},
+ stop(){return new Promise(res=>{if(!this.mr||this.mr.state!=="recording"){res(null);return;}
+   this.mr.onstop=()=>{const blob=new Blob(this.chunks,{type:this.mr.mimeType||"audio/webm"});
+     const dur=(Date.now()-this.t0)/1000;
+     this.stream.getTracks().forEach(t=>t.stop());this.mr=null;res({blob,dur});};
+   this.mr.stop();});},
+ live(){return this.mr&&this.mr.state==="recording";}
+};
+
+/* ---------- ASR ---------- */
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ASR={can(){return !!SRC&&REC.secure();},
+ rec:null,buf:"",
+ start(){if(!this.can())return false;
+   const r=new SRC();this.rec=r;this.buf="";
+   r.lang="en-US";r.continuous=true;r.interimResults=false;r.maxAlternatives=1;
+   r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)
+     if(e.results[i].isFinal)this.buf+=" "+e.results[i][0].transcript;};
+   r.onerror=()=>{};try{r.start();}catch(e){}return true;},
+ stop(){return new Promise(res=>{if(!this.rec){res(this.buf.trim());return;}
+   const r=this.rec;this.rec=null;
+   const fin=()=>res(this.buf.trim());
+   r.onend=fin;try{r.stop();}catch(e){fin();}
+   setTimeout(fin,1500);});},
+ once(cb){if(!this.can()){cb(null);return;}
+   const r=new SRC();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;
+   let done=false;const fin=t=>{if(!done){done=true;cb(t);}};
+   r.onresult=e=>fin(e.results[0][0].transcript);
+   r.onerror=()=>fin("");r.onend=()=>fin("");
+   try{r.start();}catch(e){fin(null);}}
+};
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z' ]+/g," ").split(/\s+/).filter(Boolean);
+function lcsAlign(a,b){const m=a.length,n=b.length;
+  const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+    dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const hitA=new Array(m).fill(false),hitB=new Array(n).fill(false);
+  let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){hitA[i]=hitB[j]=true;i++;j++;}
+    else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  return{hitA,hitB};}
+const fillers=t=>(String(t).toLowerCase().match(/\b(um+|uh+|er+|mmm+)\b/g)||[]).length;
+
+/* ---------- profile & scheduling ---------- */
+function rank(diagEar){
+  const list=[];
+  CT.targets.forEach(t=>{
+    if(t.gated){const e=(diagEar&&diagEar[t.id]!=null)?diagEar[t.id]:macc(t.id,"ear");
+      if(e==null||e>=0.8)return;}
+    if(M(t.id).grad>0)return;
+    let ear=(diagEar&&diagEar[t.id]!=null)?diagEar[t.id]:macc(t.id,"ear");
+    if(ear==null)ear=t.kind==="contrast"?0.6:0.65;
+    const sc=t.prior*(1.6-ear)*(1+0.1*Math.min(10,daysSince(M(t.id).lastAt)));
+    list.push({id:t.id,sc});});
+  list.sort((a,b)=>b.sc-a.sc);
+  let act=list.slice(0,5).map(x=>x.id);
+  if(!act.some(id=>byId[id].kind!=="contrast")){
+    const p=list.find(x=>byId[x.id].kind!=="contrast");
+    if(p)act[4]=p.id;}
+  return act;
+}
+function buildProfile(diagEar){S.profile={active:rank(diagEar),built:Date.now(),diagEar:diagEar||{}};save();}
+function gradCheck(id){const m=M(id);
+  if(m.grad)return false;
+  const ear=macc(id,"ear"),prod=macc(id,"prod"),asr=macc(id,"asr");
+  const dayset=new Set();
+  if(ear!=null&&ear>=0.9&&m.ear.length>=10&&prod!=null&&prod>=0.83&&(asr==null||asr>=0.85)){
+    m.grad=1;save();S.profile.active=rank(S.profile.diagEar);save();return true;}
+  return false;}
+function pickN(map,pool,n,key){const used=S[map][key]=S[map][key]||{};
+  const scored=pool.map((x,i)=>({i,ts:used[i]||0}));
+  scored.sort((a,b)=>a.ts-b.ts);
+  const idx=scored.slice(0,n).map(x=>x.i);
+  idx.forEach(i=>used[i]=Date.now());save();return idx;}
+function assemble(){
+  const act=S.profile.active;
+  const contrasts=act.filter(id=>byId[id].kind==="contrast");
+  let focusA=contrasts.sort((a,b)=>(macc(a,"ear")??0.5)-(macc(b,"ear")??0.5))[0]||act[0];
+  const maint=CT.targets.find(t=>M(t.id).grad===1&&daysSince(M(t.id).lastAt)>=14&&t.kind==="contrast");
+  if(maint)focusA=maint.id;
+  const cyc=CT.cycle.filter(id=>M(id).grad===0);
+  const focusB=cyc[S.sched.cycleIdx%cyc.length]||"p_stress";
+  const A=byId[focusA];
+  const sents=pickN("done",A.saySet,6,focusA).map(i=>A.saySet[i]);
+  const fp=CT.passages.filter(p=>p.src==="coach").concat(CT.passages);
+  const pIdx=pickN("doneP",CT.passages,1,"all")[0];
+  const passage=CT.passages[pIdx];
+  const tagged=CT.prompts.filter(q=>q.tags.includes(focusA)||q.tags.includes(focusB));
+  const pool=tagged.length>=3?tagged:CT.prompts;
+  const is432=S.sched.sessionCount%3===2;
+  const qpool=is432?pool.filter(q=>q.mode==="432ok"):pool;
+  const qArr=qpool.length?qpool:pool;
+  const qIdx=pickN("doneQ",qArr,1,(is432?"r":"f")+focusA)[0];
+  return{focusA,focusB,sents,passage,prompt:qArr[qIdx],is432,maint:!!maint};
+}
+
+/* ---------- shared UI bits ---------- */
+function hlTokens(sentence,target){
+  const toks=new Set((target.asrTokens||[]).map(w=>w.toLowerCase())
+    .concat((target.earWords||[]).flat().map(w=>w.toLowerCase())));
+  return sentence.replace(/\^/g,"").split(/(\s+)/).map(w=>{
+    const c=w.toLowerCase().replace(/[^a-z']/g,"");
+    return toks.has(c)?"<b>"+esc(w)+"</b>":esc(w);}).join("");
+}
+function renderGroups(groups){
+  const wrap=el("div","passage hlz");
+  groups.forEach(g=>{
+    const ws=g.t.split(" ");
+    const span=el("span","grp spk","");
+    span.dataset.say=g.t;
+    const parts=ws.map((w,i)=>((g.stress||[]).includes(i)?'<span class="st">'+esc(w)+"</span>":esc(w)));
+    const joins=ws.map((_,i)=>((g.link||[]).some(([a,b])=>a===i)?'<span class="lk">‿</span>':" "));
+    span.innerHTML=parts.map((p,i)=>p+(i<parts.length-1?joins[i]:"")).join("");
+    wrap.append(span);});
+  return wrap;
+}
+function timerBadge(sec,onend){
+  const b=el("span","timer",fmt(sec));let left=sec;
+  b.tick=setInterval(()=>{left--;b.textContent=fmt(left);
+    if(left<=10)b.classList.add("hot");
+    if(left<=0){clearInterval(b.tick);onend&&onend();}},1000);
+  b.stopT=()=>clearInterval(b.tick);
+  return b;}
+function rateRow(labels,cb){
+  const r=el("div","btnrow");
+  labels.forEach((l,i)=>{const b=el("button","ratebtn",l);
+    b.onclick=()=>{r.querySelectorAll(".ratebtn").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");cb(i);};r.append(b);});
+  return r;}
+function copyText(t,btn){
+  const done=()=>{if(btn){btn.innerHTML=I.copy+"<span>Copied</span>";setTimeout(()=>btn.innerHTML=I.copy+"<span>Copy coach report</span>",1600);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(done,()=>fallback());
+  else fallback();
+  function fallback(){const ta=el("textarea");ta.value=t;document.body.append(ta);
+    ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+}
+function coachReport(){
+  const L=[];L.push("ACCENT COACH weekly report — "+today()+" · week "+S.sched.ck+" · "+loggedDays()+" practice days");
+  L.push("Active targets:");
+  (S.profile?S.profile.active:[]).forEach(id=>{
+    L.push("- "+byId[id].name+": ear "+pct(macc(id,"ear"))+", say "+pct(macc(id,"prod"))+", use "+pct(macc(id,"asr")));});
+  const grads=CT.targets.filter(t=>M(t.id).grad>0).map(t=>t.name);
+  if(grads.length)L.push("Graduated: "+grads.join(", "));
+  const miss=(S.lastMiss||[]).slice(0,3);
+  if(miss.length)L.push("Most-missed words (ASR): "+miss.map(m=>m.w+" (heard: "+m.h+")").join("; "));
+  if(S.last432)L.push("Latest 4/3/2 final pass: \""+S.last432.slice(0,300)+"\"");
+  L.push("Note: ");
+  L.push("Paste this to Claude for weekly coaching.");
+  return L.join("\n").slice(0,1200);
+}
+
+/* ---------- ear quiz engine ---------- */
+function earQuiz(items,opts){
+  // items: [{mode:'ab',a,b}] | [{mode:'stress',t,ans,opts}] | [{mode:'schwa',w,sylls,ans}]
+  const o=Object.assign({rounds:items.length,title:"Ear check",onDone:()=>{},onAns:()=>{},labels:["A","B"]},opts||{});
+  const c=el("section","card");
+  c.append(el("h3","",esc(o.title)));
+  const fb=el("p","fb","");const stage=el("div","");
+  c.append(stage,fb);
+  let qi=0,score=0,cur=null,side=0,locked=false;
+  const seq=shuffle(items).slice(0,o.rounds);
+  function ask(){
+    if(qi>=seq.length){fb.textContent="Done: "+score+" / "+seq.length;fb.className="fb g";
+      o.onDone(score,seq.length);return;}
+    cur=seq[qi];locked=false;stage.innerHTML="";
+    fb.textContent="Round "+(qi+1)+" of "+seq.length;fb.className="fb";
+    if(cur.mode==="ab"){
+      side=Math.random()<.5?0:1;
+      const box=el("div","pairbox");
+      [cur.a,cur.b].forEach((w,ix)=>{
+        const b=el("button","pb",'<span class="w">'+esc(w)+"</span>");
+        b.onclick=()=>{if(locked)return;locked=true;
+          const good=ix===side;if(good)score++;
+          b.classList.add(good?"good":"badx");
+          box.children[side].classList.add("good");
+          o.onAns(cur,good);
+          fb.textContent=(good?"Correct":"It was \""+[cur.a,cur.b][side]+"\"")+" — "+score+"/"+(qi+1);
+          fb.className="fb "+(good?"g":"b");
+          qi++;setTimeout(ask,1000);};
+        box.append(b);});
+      stage.append(box);
+      const again=el("button","btn sm ghost",I.ear+"<span>Play again</span>");
+      again.onclick=()=>TTS.speak([cur.a,cur.b][side],null,.9);
+      stage.append(again);
+      setTimeout(()=>TTS.speak([cur.a,cur.b][side],null,.9),350);
+    }else if(cur.mode==="stress"){
+      const play=el("button","bigword spk",esc(cur.t));play.style.display="block";play.style.width="100%";
+      play.dataset.say=cur.t;stage.append(play);
+      const row=el("div","");
+      shuffle(cur.opts).forEach(w=>{
+        const b=el("button","opt",esc(w));
+        b.onclick=()=>{if(locked)return;locked=true;
+          const good=w===cur.ans;if(good)score++;
+          b.classList.add(good?"good":"badx");
+          if(!good)[...row.children].find(x=>x.textContent===cur.ans).classList.add("good");
+          o.onAns(cur,good);
+          fb.textContent=good?"Yes — the focus was \""+cur.ans+"\".":"The focus was \""+cur.ans+"\".";
+          fb.className="fb "+(good?"g":"b");qi++;setTimeout(ask,1100);};
+        row.append(b);});
+      stage.append(el("p","note","Which word carries the focus? Tap the sentence to hear it."),row);
+      setTimeout(()=>TTS.speak(cur.t,null,.95),350);
+    }else{ // schwa
+      const play=el("button","bigword spk",esc(cur.w));play.style.display="block";play.style.width="100%";
+      stage.append(play);
+      const row=el("div","");
+      cur.sylls.forEach((s,ix)=>{
+        const b=el("button","opt",esc(s));
+        b.onclick=()=>{if(locked)return;locked=true;
+          const good=ix===cur.ans;if(good)score++;
+          b.classList.add(good?"good":"badx");
+          if(!good)row.children[cur.ans].classList.add("good");
+          o.onAns(cur,good);
+          fb.textContent=good?"Right — \""+cur.sylls[cur.ans]+"\" reduces.":"\""+cur.sylls[cur.ans]+"\" is the reduced one.";
+          fb.className="fb "+(good?"g":"b");qi++;setTimeout(ask,1100);};
+        row.append(b);});
+      stage.append(el("p","note","Which syllable is reduced to schwa? Tap the word to hear it."),row);
+    }
+  }
+  ask();return c;
+}
+function earItemsFor(t){
+  if(t.stressItems)return t.stressItems.map(x=>({mode:"stress",...x}));
+  if(t.schwaItems)return t.schwaItems.map(x=>({mode:"schwa",...x}));
+  const s=(t.earSents||[]).map(([a,b])=>({mode:"ab",a,b}));
+  const w=(t.earWords||[]).map(([a,b])=>({mode:"ab",a,b}));
+  return s.concat(w);
+}
+
+/* ---------- router ---------- */
+const routes={};
+function go(h){location.hash=h}
+window.addEventListener("hashchange",render);
+function render(){
+  TTS.stop();
+  const h=(location.hash||"#/today").slice(2);
+  const [r,...args]=h.split("/");
+  const app=$("#app");app.innerHTML="";
+  (routes[r]||routes.today)(app,...args);
+  const navR=["gym","progress","settings"].includes(r)?r:"today";
+  document.querySelectorAll("#nav .tab").forEach(t=>t.classList.toggle("on",t.dataset.r===navR));
+  $("#back").style.display=["run","diag","checkpoint"].includes(r)?"inline-flex":"none";
+  window.scrollTo(0,0);
+}
+$("#back").innerHTML=I.back;
+$("#back").onclick=()=>{if(confirm("Leave this session? Progress in finished blocks is saved."))go("/today");};
+[["today","Today",I.today],["gym","Gym",I.gym],["progress","Progress",I.prog],["settings","Settings",I.gear]]
+.forEach(([r,n,ic])=>{const b=el("button","tab",ic+"<span>"+n+"</span>");
+  b.dataset.r=r;b.onclick=()=>go("/"+r);$("#nav").append(b);});
+
+/* ---------- TODAY ---------- */
+routes.today=app=>{
+  if(!S.profile){
+    const c=el("div","card");
+    c.innerHTML=`<h1>Let's find your top 5</h1>
+      <p class="sub">A 10-minute diagnostic builds your personal focus profile: a baseline recording, a 24-item ear screen, and ten read-aloud trap sentences. Everything after adapts to what it finds.</p>`;
+    const b=el("button","btn big",I.play+"<span>Start the diagnostic</span>");
+    b.onclick=()=>go("/diag");c.append(b);app.append(c);
+    app.append(el("p","note","Tip: use headphones and a quiet room. Recording and the read-aloud check need this page served over https."));
+    return;
+  }
+  const c=el("div","card");
+  const streak=(()=>{let n=0;const d=new Date();
+    while(S.log[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1);}return n;})();
+  c.innerHTML=`<h1>Today's 15 minutes</h1>
+    <p class="sub">${streak?streak+"-day streak · ":""}session ${S.sched.sessionCount+1}${S.sched.sessionCount%3===2?" · 4/3/2 day":""}</p>`;
+  const b=el("button","btn big",I.play+"<span>Start today's workout</span>");
+  b.onclick=()=>go("/run");c.append(b);
+  app.append(c);
+  const mc=el("section","card");mc.append(el("h3","","Your active targets"));
+  S.profile.active.forEach(id=>mc.append(meterRow(id)));
+  app.append(mc);
+  const due=loggedDays()-S.sched.lastCkDays>=7;
+  if(due){const k=el("section","card");
+    k.innerHTML=`<h3>Weekly checkpoint is ready</h3><p class="sub">Re-record your baseline and hear it against week 0.</p>`;
+    const kb=el("button","btn sm ghost","Open checkpoint");kb.onclick=()=>go("/checkpoint");
+    k.append(kb);app.append(k);}
+};
+function meterRow(id){
+  const t=byId[id];const m=M(id);
+  const row=el("button","meter");row.style.width="100%";row.style.textAlign="left";
+  const bars=["ear","prod","asr"].map(k=>{const v=macc(id,k);
+    return `<span class="bar" title="${k}"><i style="width:${v==null?0:Math.round(v*100)}%"></i></span>`;}).join("");
+  row.innerHTML=`<span class="glyph"><span>${esc(t.glyph)}</span></span>
+    <span class="nm">${esc(t.name)}<br><span class="note">ear ${pct(macc(id,"ear"))} · say ${pct(macc(id,"prod"))} · use ${pct(macc(id,"asr"))}</span></span>
+    ${m.grad?'<span class="grad">'+(m.grad>1?"retired":"maintenance")+"</span>":'<span class="bars">'+bars+"</span>"}`;
+  row.onclick=()=>go("/gym/ear/"+id);
+  return row;}
+
+/* ---------- DIAGNOSTIC ---------- */
+routes.diag=app=>{
+  let step=0;const diagEar={},perT={},trapHits=[];let baselineSaved=false;
+  const wrap=el("div","");app.append(wrap);
+  function dots(){const d=el("div","dots");for(let i=0;i<4;i++)d.append(el("i",i<=step?"on":""));return d;}
+  function show(){wrap.innerHTML="";wrap.append(dots());
+    [intro,baseline,screen,traps,results][step]();}
+  function intro(){const c=el("div","card");
+    c.innerHTML=`<h1>Diagnostic</h1><p class="sub">Four short steps: a baseline recording, an ear screen, a read-aloud check, and your results. About 10 minutes.</p>`;
+    const b=el("button","btn big","Begin");b.onclick=()=>{step=1;show();};c.append(b);wrap.append(c);}
+  function baseline(){const c=el("div","card");
+    c.append(el("h3","","1 · Baseline recording"));
+    c.append(el("p","sub","Read this passage aloud at a comfortable pace. It becomes your week-0 snapshot — you'll compare against it every checkpoint."));
+    const p=el("p","passage",esc(CT.diag.baselineText));c.append(p);
+    const row=el("div","btnrow");const st=el("p","note","");
+    if(REC.can()&&REC.secure()){
+      const b=el("button","btn rec",I.mic+"<span>Record</span>");
+      row.append(b);
+      b.onclick=async()=>{
+        if(REC.live()){const r=await REC.stop();
+          if(r){await IDB.put({blob:r.blob,ts:Date.now(),kind:"baseline",week:0,label:"Week 0"});
+            baselineSaved=true;st.textContent="Saved ("+Math.round(r.dur)+"s). Nice.";}
+          b.innerHTML=I.mic+"<span>Record</span>";next.disabled=false;return;}
+        try{await REC.start();b.innerHTML=I.stop+"<span>Stop</span>";st.textContent="Recording…";}
+        catch(e){st.textContent="Mic blocked: "+e.message;}};
+    }else{st.textContent=REC.can()?"Recording needs https hosting — you can add the baseline later from the checkpoint page.":"No recorder in this browser — baseline skipped.";}
+    const next=el("button","btn ghost","Continue");
+    next.onclick=()=>{step=2;show();};row.append(next);
+    c.append(row,st);wrap.append(c);}
+  function screen(){
+    const items=shuffle(CT.diag.earScreen).map(x=>({mode:"ab",a:x.a,b:x.b,target:x.target}));
+    const c=earQuiz(items,{title:"2 · Ear screen — 24 quick calls",rounds:24,
+      onAns:(it,good)=>{(perT[it.target]=perT[it.target]||[]).push(good);},
+      onDone:()=>{Object.keys(perT).forEach(id=>{
+          diagEar[id]=perT[id].filter(Boolean).length/perT[id].length;
+          perT[id].forEach(g=>mpush(id,"ear",g));});
+        const b=el("button","btn","Continue");b.onclick=()=>{step=3;show();};
+        c.append(b);}});
+    c.prepend(el("p","sub","I'll say one of the two — tap what you heard."));
+    wrap.append(c);}
+  function traps(){const c=el("div","card");
+    c.append(el("h3","","3 · Read-aloud check"));
+    if(!ASR.can()){
+      c.append(el("p","sub","Speech recognition isn't available here (it needs https and a supported browser), so this step is skipped. Your profile will use the ear screen."));
+      const b=el("button","btn","Continue");b.onclick=()=>{step=4;show();};c.append(b);wrap.append(c);return;}
+    c.append(el("p","sub","Read each sentence naturally. I'll show what speech recognition heard — it's an intelligibility proxy, not a judge."));
+    const map=[["p_cant"],["t_ii"],["t_ii"],["t_th"],["t_ae"],["t_oh","t_final_voice"],["t_uu"],["t_ng"],["t_final_voice","p_clusters"],["p_clusters","t_rl"]];
+    let ti=0;const stage=el("div","");c.append(stage);wrap.append(c);
+    function one(){
+      if(ti>=CT.diag.traps.length){
+        const b=el("button","btn","See my results");b.onclick=()=>{step=4;show();};
+        stage.append(b);return;}
+      const tr=CT.diag.traps[ti];stage.innerHTML="";
+      stage.append(el("p","bigword",esc(tr.t)));
+      const b=el("button","btn ghost",I.mic+"<span>Read it — I'm listening</span>");
+      const out=el("p","","");
+      b.onclick=()=>{out.innerHTML='<span class="note">Listening…</span>';
+        ASR.once(heard=>{
+          if(heard==null){out.textContent="Couldn't start the mic.";return;}
+          const gt=norm(tr.t),gh=norm(heard);
+          const {hitA}=lcsAlign(gt,gh);
+          const tl=tr.tokens.map(k=>norm(k)[0]);
+          const hits=tl.map(k=>{const i=gt.indexOf(k);return i>=0&&hitA[i];});
+          hits.forEach((h,ix)=>{map[ti].forEach(id=>mpush(id,"asr",h));
+            if(!h)trapHits.push({w:tr.tokens[ix],h:heard.split(" ").slice(0,4).join(" ")||"—"});});
+          out.innerHTML="<b>Heard:</b> "+gh.map((w,j)=>`<span class="tok">${esc(w)}</span>`).join(" ")+
+            "<br>"+tl.map((k,ix)=>`<span class="tok ${hits[ix]?"g":"b"}">${esc(tr.tokens[ix])}</span>`).join(" ");
+          const nx=el("button","btn sm","Next");nx.style.marginTop="10px";
+          nx.onclick=()=>{ti++;one();};out.append(el("div"),nx);});};
+      stage.append(b,out);}
+    one();}
+  function results(){
+    if(trapHits.length){S.lastMiss=trapHits;save();}
+    buildProfile(diagEar);logDay();
+    const c=el("div","card");
+    c.innerHTML=`<h1>Your top 5</h1><p class="sub">Ranked by how much each one costs you right now. The daily workout trains these — and only these.</p>`;
+    wrap.append(c);
+    S.profile.active.forEach(id=>{const t=byId[id];
+      const k=el("section","card");
+      k.innerHTML=`<div style="display:flex;gap:12px;align-items:center">
+        <span class="glyph"><span>${esc(t.glyph)}</span></span>
+        <div><h3 style="margin:0">${esc(t.name)}</h3>
+        <p class="note" style="margin:2px 0 0">${diagEar[id]!=null?"ear screen "+pct(diagEar[id]):"prosody target"}</p></div></div>
+        <p style="margin:10px 0 0">${esc(t.cue)}</p>
+        <div class="coachcard" style="margin:10px 0 0"><b class="lead">For Mandarin speakers</b>${esc(t.zh)}</div>`;
+      wrap.append(k);});
+    const b=el("button","btn big",I.play+"<span>Go to Today</span>");
+    b.onclick=()=>go("/today");wrap.append(b);}
+  show();
+};
+
+/* ---------- RUN (daily workout) ---------- */
+routes.run=app=>{
+  if(!S.profile){go("/diag");return;}
+  const sess=assemble();
+  const A=byId[sess.focusA],B=byId[sess.focusB];
+  const MIN=[60,150,240,300,150];
+  let bi=0;const partial={ear:false,say:0,shadow:false,speak:false};
+  const bar=el("div","blockbar");const head=el("div","");
+  const stage=el("div","");app.append(head,bar,stage);
+  function drawBar(){bar.innerHTML="";for(let i=0;i<5;i++)
+    bar.append(el("span","bseg"+(i<bi?" done":i===bi?" cur":"")));}
+  function title(t,sub,sec){head.innerHTML="";const c=el("div","card");
+    c.innerHTML=`<h3 style="display:flex;align-items:center;gap:10px">${esc(t)}
+      <span class="spacer" style="flex:1"></span></h3><p class="sub">${sub}</p>`;
+    const tm=timerBadge(sec,()=>{});c.querySelector("h3").append(tm);
+    head.append(c);head.tm=tm;}
+  function next(){if(head.tm)head.tm.stopT();TTS.stop();bi++;drawBar();
+    [b1,b2,b3,b4,b5,end][bi]();}
+  function b1(){title("Tune-in — "+A.name,"Wake the mouth, then just listen.",MIN[0]);
+    stage.innerHTML="";const c=el("div","card");
+    c.append(el("p","","<b>Warm-up:</b>"));
+    A.warmup.forEach(w=>c.append(el("p","sub","• "+esc(w))));
+    c.append(el("p","","<b>Now listen</b> — tap each line, don't repeat yet:"));
+    sess.sents.slice(0,3).forEach(s=>{
+      const p=el("p","spk hlz",hlTokens(s,A));p.dataset.say=s.replace(/\^/g,"");
+      c.append(p);});
+    const b=el("button","btn","Next: ear check");b.onclick=next;
+    const br=el("div","btnrow");br.append(b);c.append(br);stage.innerHTML="";stage.append(c);}
+  function b2(){title("Ear calibration — "+A.name,esc(A.cue),MIN[1]);
+    stage.innerHTML="";
+    let items=earItemsFor(A);
+    const q=earQuiz(items,{title:"10 quick calls",rounds:10,
+      onAns:(it,g)=>mpush(sess.focusA,"ear",g),
+      onDone:(sc,n)=>{partial.ear=true;
+        if(sess.maint&&sc/n>=0.9){M(sess.focusA).grad=2;save();}
+        const b=el("button","btn","Next: say it");b.onclick=next;q.append(b);}});
+    stage.append(q);}
+  function b3(){title("Target in context — "+A.name,"Model → you → compare. Marker shows the target words.",MIN[2]);
+    stage.innerHTML="";let si=0;let take=null;
+    const c=el("div","card");stage.append(c);
+    function one(){
+      if(si>=sess.sents.length){const b=el("button","btn","Next: shadow a passage");
+        b.onclick=next;c.innerHTML="";c.append(el("p","fb g","Six for six. Good reps."),b);return;}
+      const s=sess.sents[si].replace(/\^/g,"");take=null;
+      c.innerHTML=`<p class="note">Sentence ${si+1} of ${sess.sents.length}</p>`;
+      const line=el("p","bigword hlz",hlTokens(s,A));line.style.fontSize="20px";c.append(line);
+      const row=el("div","btnrow");const st=el("p","note","");
+      const model=el("button","btn",I.play+"<span>Model</span>");
+      const recB=el("button","btn rec",I.mic+"<span>Record</span>");
+      const abB=el("button","btn ghost",I.ab+"<span>A / B</span>");abB.disabled=true;
+      row.append(model,recB,abB);c.append(row,st);
+      const canRec=REC.can()&&REC.secure();
+      if(!canRec){recB.disabled=true;st.textContent="No mic here — say it aloud, then rate yourself.";}
+      model.onclick=()=>{TTS.speakThen(s,async()=>{
+        if(canRec&&!REC.live()){try{await REC.start();recB.innerHTML=I.stop+"<span>Stop</span>";st.textContent="Your turn — recording…";}catch(e){}}});};
+      recB.onclick=async()=>{
+        if(REC.live()){const r=await REC.stop();take=r;recB.innerHTML=I.mic+"<span>Record</span>";
+          st.textContent="Got it — compare, then rate.";abB.disabled=false;
+          TTS.speakThen(s,()=>take&&playBlob(take.blob));return;}
+        try{await REC.start();recB.innerHTML=I.stop+"<span>Stop</span>";st.textContent="Recording…";}
+        catch(e){st.textContent="Mic blocked: "+e.message;}};
+      abB.onclick=()=>{if(take)TTS.speakThen(s,()=>playBlob(take.blob));};
+      c.append(el("p","sub","How close was it?"));
+      c.append(rateRow(["✓","～","✗"],ix=>{
+        mpush(sess.focusA,"prod",[3,1.5,0][ix]);partial.say++;
+        setTimeout(()=>{si++;one();},350);}));
+    }
+    one();}
+  function b4(){title("Shadow — "+sess.passage.title,
+      "Pass 1 listen with the marks · pass 2 speak along at 0.85× · pass 3 solo, then compare.",MIN[3]);
+    stage.innerHTML="";const c=el("div","card");stage.append(c);
+    c.append(el("p","note",'Marks: <span class="st" style="padding:0 3px">focus</span> word · <span class="lk">‿</span> link · new thought group after the bar.'));
+    c.append(renderGroups(sess.passage.groups));
+    const full=sess.passage.groups.map(g=>g.t).join(" ");
+    const row=el("div","btnrow");const st=el("p","note","");let take=null;
+    const p1=el("button","btn ghost",I.play+"<span>1 · Listen</span>");
+    const p2=el("button","btn ghost",I.play+"<span>2 · Speak along ·85</span>");
+    const p3=el("button","btn rec",I.mic+"<span>3 · Solo</span>");
+    const ab=el("button","btn ghost",I.ab+"<span>A / B</span>");ab.disabled=true;
+    row.append(p1,p2,p3,ab);c.append(row,st);
+    p1.onclick=()=>{const gs=[...c.querySelectorAll(".grp")];let i=0;
+      const step=()=>{if(i>=gs.length)return;gs.forEach(g=>g.classList.remove("speaking"));
+        gs[i].classList.add("speaking");
+        TTS.speakThen(sess.passage.groups[i].t,()=>{gs[i].classList.remove("speaking");i++;step();});};
+      step();};
+    p2.onclick=()=>TTS.speak(full,null,Math.max(.5,S.set.rate*.85));
+    const canRec=REC.can()&&REC.secure();
+    if(!canRec)p3.disabled=true;
+    p3.onclick=async()=>{
+      if(REC.live()){const r=await REC.stop();take=r;ab.disabled=false;
+        p3.innerHTML=I.mic+"<span>3 · Solo</span>";st.textContent="Compare, then rate your rhythm.";return;}
+      try{await REC.start();p3.innerHTML=I.stop+"<span>Stop</span>";st.textContent="Solo pass — recording…";}
+      catch(e){st.textContent="Mic blocked: "+e.message;}};
+    ab.onclick=()=>{if(take)TTS.speakThen(full,()=>playBlob(take.blob));};
+    c.append(el("p","sub","Did your rhythm match the groups and focus words?"));
+    c.append(rateRow(["✓","～","✗"],ix=>{
+      mpush(sess.focusB,"prod",[3,1.5,0][ix]);partial.shadow=true;
+      const b=el("button","btn","Next: say it for real");b.onclick=next;
+      if(!c.querySelector(".nextb")){b.classList.add("nextb");c.append(b);}}));
+  }
+  function b5(){
+    const passes=sess.is432?[60,45,30]:[60];
+    title(sess.is432?"4 / 3 / 2 — same story, shrinking clock":"Say it for real",
+      esc(sess.prompt.text),MIN[4]);
+    stage.innerHTML="";const c=el("div","card");stage.append(c);
+    let pi=0,take=null,transcript="";
+    const focusToks=(A.asrTokens||[]).concat(B.asrTokens||[]).map(w=>w.toLowerCase());
+    function pass(){
+      c.innerHTML=`<p class="bigword" style="font-size:19px">${esc(sess.prompt.text)}</p>
+        <p class="note">${sess.is432?"Pass "+(pi+1)+" of 3 — "+passes[pi]+" seconds":"45–60 seconds. 10 seconds to think, then talk."}</p>`;
+      const row=el("div","btnrow");const st=el("p","note","");const out=el("div","");
+      const recB=el("button","btn rec",I.mic+"<span>Start talking</span>");
+      row.append(recB);c.append(row,st,out);
+      const canRec=REC.can()&&REC.secure();
+      let tm=null,on=false;
+      recB.onclick=async()=>{
+        if(on){on=false;
+          if(tm)tm.stopT();
+          const heard=await ASR.stop();const r=canRec?await REC.stop():null;
+          transcript=heard||"";take=r;
+          recB.innerHTML=I.mic+"<span>Start talking</span>";
+          finish(r,heard);return;}
+        st.innerHTML="Think… ";const think=timerBadge(10,async()=>{
+          st.innerHTML="Talking — tap stop when done. ";
+          tm=timerBadge(passes[pi],()=>{});st.append(tm);
+          ASR.start();
+          if(canRec){try{await REC.start();}catch(e){}}
+          on=true;recB.innerHTML=I.stop+"<span>Stop</span>";});
+        st.append(think);};
+      function finish(r,heard){
+        out.innerHTML="";
+        const dur=r?r.dur:passes[pi];
+        if(heard){
+          const ws=norm(heard);
+          const wpm=Math.round(ws.length/Math.max(5,dur)*60);
+          const fl=fillers(heard);
+          const hits=focusToks.filter(k=>ws.includes(k));
+          const misses=[];
+          out.append(el("p","",`<b>Heard (${wpm} wpm, ${fl} filler${fl===1?"":"s"}):</b> `+
+            ws.map(w=>`<span class="tok ${focusToks.includes(w)?"g":""}">${esc(w)}</span>`).join(" ")));
+          mpush(sess.focusA,"asr",hits.length>0);
+          if(sess.is432&&pi===2){S.last432=heard;save();}
+        }else out.append(el("p","note",canRec?"No transcript this time — rate yourself below.":"Transcript needs https + a supported browser — self-rate below."));
+        if(r){const pb=el("button","btn sm ghost",I.play+"<span>Play my take</span>");
+          pb.onclick=()=>playBlob(r.blob);out.append(pb);
+          if(sess.is432&&(pi===0||pi===2))IDB.put({blob:r.blob,ts:Date.now(),kind:"432",week:S.sched.ck,label:"4/3/2 pass "+(pi+1)});}
+        out.append(el("p","sub","Rate it: target survived · paused at boundaries · finished my thoughts"));
+        let rated=0;const rr=el("div","");
+        ["Target","Pauses","Finished"].forEach(lb=>{
+          const b=el("button","ck",`<span class="box"></span><span class="tx">${lb}</span>`);
+          b.onclick=()=>{b.classList.toggle("on");b.querySelector(".box").textContent=b.classList.contains("on")?"✓":"";};
+          rr.append(b);});
+        out.append(rr);
+        const nx=el("button","btn",sess.is432&&pi<2?"Next pass ("+passes[pi+1]+"s)":"Finish session");
+        nx.onclick=()=>{const score=[...rr.children].filter(x=>x.classList.contains("on")).length;
+          mpush(sess.focusB,"prod",score);partial.speak=true;
+          if(sess.is432&&pi<2){pi++;pass();}else next();};
+        const nr=el("div","btnrow");nr.append(nx);out.append(nr);}
+    }
+    pass();}
+  function end(){if(head.tm)head.tm.stopT();head.innerHTML="";stage.innerHTML="";drawBar();
+    S.sched.sessionCount++;S.sched.cycleIdx++;logDay();save();
+    const gA=gradCheck(sess.focusA);
+    const c=el("div","card");
+    c.innerHTML=`<h1>Session done</h1>
+      <p class="sub">${A.name}: ear ${pct(macc(sess.focusA,"ear"))} · say ${pct(macc(sess.focusA,"prod"))} · use ${pct(macc(sess.focusA,"asr"))}</p>
+      ${gA?'<p class="fb g">'+esc(A.name)+" graduated to maintenance — it leaves your daily path.</p>":""}
+      <p class="sub">Tomorrow: ${esc(byId[assemble().focusA].name)} + ${esc(byId[CT.cycle[S.sched.cycleIdx%CT.cycle.length]||"p_stress"].name)}.</p>`;
+    const row=el("div","btnrow");
+    const cp=el("button","btn ghost",I.copy+"<span>Copy coach report</span>");
+    cp.onclick=()=>copyText(coachReport(),cp);
+    const home=el("button","btn","Done");home.onclick=()=>go("/today");
+    row.append(cp,home);c.append(row);stage.append(c);}
+  drawBar();b1();
+};
+
+/* ---------- CHECKPOINT ---------- */
+routes.checkpoint=async app=>{
+  if(!S.profile){go("/diag");return;}
+  const c=el("div","card");
+  c.innerHTML=`<h1>Checkpoint — week ${S.sched.ck+1}</h1>
+    <p class="sub">Re-record the baseline, hear it against week 0, then a quick ear re-screen.</p>`;
+  app.append(c);
+  const p=el("section","card");
+  p.append(el("h3","","Baseline passage"));
+  p.append(el("p","passage",esc(CT.diag.baselineText)));
+  const row=el("div","btnrow");const st=el("p","note","");
+  p.append(row,st);app.append(p);
+  const list=el("section","card");list.append(el("h3","","Then vs now"));
+  const takes=el("div","");list.append(takes);app.append(list);
+  async function drawTakes(){
+    takes.innerHTML="";
+    const recs=(await IDB.all()).filter(r=>r.kind==="baseline"||r.kind==="checkpoint")
+      .sort((a,b)=>a.ts-b.ts);
+    if(!recs.length){takes.append(el("p","empty","No recordings yet."));return;}
+    recs.forEach(r=>{const t=el("div","take");
+      t.innerHTML=`<span class="nm">${esc(r.label||r.kind)} · ${new Date(r.ts).toLocaleDateString()}</span>`;
+      const pb=el("button","iconbtn",I.play);pb.setAttribute("aria-label","Play");
+      pb.onclick=()=>playBlob(r.blob);t.append(pb);takes.append(t);});
+    if(recs.length>=2){
+      const ab=el("button","btn sm ghost",I.ab+"<span>Week 0, then today</span>");
+      ab.onclick=()=>playBlob(recs[0].blob,()=>playBlob(recs[recs.length-1].blob));
+      takes.append(ab);}}
+  drawTakes();
+  if(REC.can()&&REC.secure()){
+    const b=el("button","btn rec",I.mic+"<span>Record today's take</span>");row.append(b);
+    b.onclick=async()=>{
+      if(REC.live()){const r=await REC.stop();
+        if(r){await IDB.put({blob:r.blob,ts:Date.now(),kind:"checkpoint",week:S.sched.ck+1,label:"Week "+(S.sched.ck+1)});
+          st.textContent="Saved.";drawTakes();}
+        b.innerHTML=I.mic+"<span>Record today's take</span>";return;}
+      try{await REC.start();b.innerHTML=I.stop+"<span>Stop</span>";}catch(e){st.textContent="Mic blocked: "+e.message;}};
+  }else st.textContent="Recording needs https — the ear re-screen below still works.";
+  const contrasts=S.profile.active.filter(id=>byId[id].kind==="contrast");
+  const items=[];contrasts.forEach(id=>earItemsFor(byId[id]).slice(0,Math.ceil(16/contrasts.length))
+    .forEach(x=>items.push({...x,target:id})));
+  const q=earQuiz(items.slice(0,16),{title:"Ear re-screen",rounds:Math.min(16,items.length),
+    onAns:(it,g)=>mpush(it.target,"ear",g),
+    onDone:()=>{S.sched.lastCkDays=loggedDays();S.sched.ck++;
+      S.profile.active=rank(S.profile.diagEar);save();
+      CT.targets.forEach(t=>gradCheck(t.id));
+      const done=el("div","");
+      done.append(el("p","fb g","Checkpoint saved — profile re-ranked."));
+      const cp=el("button","btn ghost",I.copy+"<span>Copy coach report</span>");
+      cp.onclick=()=>copyText(coachReport(),cp);
+      const home=el("button","btn","Back to Today");home.onclick=()=>go("/today");
+      const r2=el("div","btnrow");r2.append(cp,home);done.append(r2);q.append(done);}});
+  app.append(q);
+};
+
+/* ---------- GYM ---------- */
+routes.gym=(app,mode,arg)=>{
+  if(mode==="shadow"&&arg!=null){return gymShadow(app,+arg);}
+  if(mode==="ear"&&arg){return gymEar(app,arg);}
+  const c=el("div","card");
+  c.innerHTML=`<h1>Gym</h1><p class="sub">Extra reps, on demand.</p>`;app.append(c);
+  app.append(el("h2","","Free shadowing"));
+  CT.passages.forEach((p,i)=>{
+    const r=el("button","meter");r.style.width="100%";r.style.textAlign="left";
+    r.innerHTML=`<span class="nm">${esc(p.title)}<br><span class="note">${p.register} · ${p.groups.length} thought groups</span></span><span class="note">›</span>`;
+    r.onclick=()=>go("/gym/shadow/"+i);app.append(r);});
+  app.append(el("h2","","Reduction cards"));
+  ["p_flap","p_cant","p_link","p_schwa"].forEach(id=>{
+    const t=byId[id];const k=el("section","card");
+    k.innerHTML=`<h3>${esc(t.name)}</h3><p class="sub">${esc(t.cue)}</p>`;
+    const g=el("div","hlz");
+    t.saySet.forEach(s=>{const p=el("p","spk",esc(s.replace(/\^/g,"")).replace(/‿/g,'<span class="lk">‿</span>'));
+      p.dataset.say=s;g.append(p);});
+    k.append(g);
+    if(id==="p_cant"&&ASR.can()){
+      const mb=el("button","btn sm ghost",I.mic+"<span>Mic-check a can/can't line</span>");
+      const out=el("p","","");
+      mb.onclick=()=>{out.innerHTML='<span class="note">Say any line above…</span>';
+        ASR.once(h=>{out.innerHTML=h?"<b>Heard:</b> "+esc(h):"No luck — try again.";});};
+      k.append(mb,out);}
+    app.append(k);});
+  app.append(el("h2","","Ear gym"));
+  CT.targets.filter(t=>earItemsFor(t).length).forEach(t=>{
+    const r=el("button","meter");r.style.width="100%";r.style.textAlign="left";
+    r.innerHTML=`<span class="glyph"><span>${esc(t.glyph)}</span></span>
+      <span class="nm">${esc(t.name)}<br><span class="note">best ear ${pct(macc(t.id,"ear"))}</span></span><span class="note">›</span>`;
+    r.onclick=()=>go("/gym/ear/"+t.id);app.append(r);});
+};
+function gymShadow(app,i){
+  const p=CT.passages[i];if(!p){go("/gym");return;}
+  const c=el("div","card");
+  c.innerHTML=`<h1>${esc(p.title)}</h1><p class="sub">${p.register} · free shadowing</p>`;app.append(c);
+  const k=el("section","card");
+  k.append(renderGroups(p.groups));
+  const full=p.groups.map(g=>g.t).join(" ");
+  const row=el("div","btnrow");
+  const sl=el("input");sl.type="range";sl.min=".6";sl.max="1.05";sl.step=".05";sl.value=S.set.rate;
+  const lab=el("p","note","Model speed "+(+sl.value).toFixed(2));
+  sl.oninput=()=>lab.textContent="Model speed "+(+sl.value).toFixed(2);
+  const play=el("button","btn",I.play+"<span>Model</span>");
+  play.onclick=()=>TTS.speak(full,null,+sl.value);
+  row.append(play);
+  const canRec=REC.can()&&REC.secure();let take=null;
+  const rb=el("button","btn rec",I.mic+"<span>Record</span>");
+  const ab=el("button","btn ghost",I.ab+"<span>A / B</span>");ab.disabled=true;
+  if(canRec){row.append(rb,ab);
+    rb.onclick=async()=>{if(REC.live()){take=await REC.stop();rb.innerHTML=I.mic+"<span>Record</span>";ab.disabled=false;return;}
+      try{await REC.start();rb.innerHTML=I.stop+"<span>Stop</span>";}catch(e){}};
+    ab.onclick=()=>{if(take)TTS.speakThen(full,()=>playBlob(take.blob),+sl.value);};}
+  k.append(row,lab,sl);app.append(k);
+  const back=el("button","btn ghost","Back to gym");back.onclick=()=>go("/gym");app.append(back);
+}
+function gymEar(app,id){
+  const t=byId[id];if(!t){go("/gym");return;}
+  const c=el("div","card");
+  c.innerHTML=`<h1>${esc(t.name)}</h1><p class="sub">${esc(t.cue)}</p>
+    <div class="coachcard"><b class="lead">For Mandarin speakers</b>${esc(t.zh)}</div>`;
+  app.append(c);
+  app.append(earQuiz(earItemsFor(t),{title:"10 rounds",rounds:10,
+    onAns:(it,g)=>mpush(id,"ear",g),
+    onDone:(sc,n)=>{gradCheck(id);}}));
+  const back=el("button","btn ghost","Back");back.onclick=()=>history.back();app.append(back);
+}
+
+/* ---------- PROGRESS ---------- */
+routes.progress=app=>{
+  const c=el("div","card");c.innerHTML="<h1>Progress</h1>";
+  const grads=CT.targets.filter(t=>M(t.id).grad>0).length;
+  const sr=el("div","statrow");
+  [[S.sched.sessionCount,"sessions"],[loggedDays(),"practice days"],[grads,"graduated"],[S.sched.ck,"checkpoints"]]
+  .forEach(([v,k])=>sr.append(el("div","stat",`<div class="v">${v}</div><div class="k">${k}</div>`)));
+  c.append(sr);app.append(c);
+  const hc=el("section","card");hc.append(el("h3","","Last 8 weeks"));
+  const heat=el("div","heat");const now=new Date();
+  for(let i=55;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);
+    const k=d.toISOString().slice(0,10);
+    const s=el("i",S.log[k]?"f":"");s.title=k;heat.append(s);}
+  hc.append(heat);app.append(hc);
+  const mc=el("section","card");mc.append(el("h3","","All targets"));
+  CT.targets.forEach(t=>{if(M(t.id).seen||S.profile&&S.profile.active.includes(t.id)||M(t.id).grad)
+    mc.append(meterRow(t.id));});
+  app.append(mc);
+  const dc=el("section","card");dc.append(el("h3","","My data"));
+  dc.append(el("p","sub","Progress lives in this browser (audio stays on this device and isn't exported)."));
+  const row=el("div","btnrow");
+  const ex=el("button","btn sm ghost",I.dl+"<span>Export</span>");
+  ex.onclick=()=>{const blob=new Blob([JSON.stringify(S)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="accent-coach-progress.json";a.click();};
+  const imp=el("button","btn sm ghost","Import");
+  const file=el("input");file.type="file";file.accept=".json,application/json";file.style.display="none";
+  imp.onclick=()=>file.click();
+  file.onchange=()=>{const f=file.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{try{const d=JSON.parse(rd.result);
+      if(d&&d.sched){S=Object.assign(S,d);save();render();}else alert("Not an Accent Coach export.");}
+      catch(e){alert("Couldn't read that file.");}};
+    rd.readAsText(f);};
+  const rs=el("button","btn sm ghost","Reset all");
+  rs.onclick=()=>{if(confirm("Erase profile, meters and history on this device?")){
+    localStorage.removeItem(KEY);location.reload();}};
+  row.append(ex,imp,rs);dc.append(row,file);app.append(dc);
+};
+
+/* ---------- SETTINGS ---------- */
+routes.settings=app=>{
+  const c=el("div","card");c.innerHTML="<h1>Settings</h1>";app.append(c);
+  const f1=el("section","card");
+  f1.append(el("h3","","Model voice"));
+  const sel=el("select");
+  const fill=()=>{TTS.load();
+    sel.innerHTML='<option value="">Auto (best US English)</option>'+
+      TTS.voices.map(v=>`<option ${v.name===S.set.voice?"selected":""} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");};
+  fill();setTimeout(fill,400);
+  sel.onchange=()=>{S.set.voice=sel.value;save();};
+  f1.append(sel);
+  const lab=el("p","note","Speaking speed — "+S.set.rate.toFixed(2));
+  const rg=el("input");rg.type="range";rg.min=".6";rg.max="1.15";rg.step=".01";rg.value=S.set.rate;
+  rg.oninput=()=>{S.set.rate=+rg.value;save();lab.textContent="Speaking speed — "+S.set.rate.toFixed(2);};
+  const test=el("button","btn sm",I.play+"<span>Play a test line</span>");
+  test.onclick=()=>TTS.speak("The relaxed schwa is home base for the American accent.");
+  const tr=el("div","btnrow");tr.append(test);f1.append(lab,rg,tr);
+  app.append(f1);
+  const f2=el("section","card");
+  const hb=el("button","ck"+(S.set.hl?" on":""),
+    `<span class="box">${S.set.hl?"✓":""}</span><span class="tx">Highlight target words with the yellow marker</span>`);
+  hb.onclick=()=>{S.set.hl=!S.set.hl;save();document.body.classList.toggle("nohl",!S.set.hl);render();};
+  f2.append(hb);app.append(f2);
+  const f3=el("section","card");
+  f3.append(el("h3","","Redo the diagnostic"));
+  f3.append(el("p","sub","Re-run the 10-minute screen any time — it rebuilds your top 5 from scratch."));
+  const rb=el("button","btn sm ghost","Open diagnostic");rb.onclick=()=>go("/diag");
+  f3.append(rb);app.append(f3);
+  const f4=el("section","card");
+  f4.append(el("h3","","About & honest limits"));
+  f4.append(el("p","sub","Speech recognition here is an intelligibility proxy, not a phonetics judge, and the built-in voice is a strong but imperfect prosody model. The real coach this app trains is your own ear — every loop ends with you comparing your take against the model. Personal study build; course-derived texts © Accent Advisor."));
+  app.append(f4);
+};
+
+IDB.open();
+render();
+</script>
+</body>
+</html>
